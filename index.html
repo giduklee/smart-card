@@ -1,0 +1,2482 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<title>스마트 카드 천자문</title>
+<meta name="description" content="천자문 1,000자를 5:7 포커 카드로 익히는 학습 앱. 한자·훈음·영어·스페인어 뜻을 카드 한 장에, 가장자리 탭으로 저장하고 넘깁니다." />
+<script>document.documentElement.classList.add("js");</script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  :root {
+    --ink: #1d1d1f;
+    --ink-2: #6e6e73;
+    --ink-3: #8b8b90;
+    --line: rgba(0, 0, 0, .1);
+    --line-2: #d2d2d7;
+    --light: #fbfbfd;
+    --gray: #f5f5f7;
+    --white: #fff;
+    --paper: #fbf9f4;
+    --accent: #c4402f;
+    --accent-2: #e05741;
+    --accent-ink: #a8352a;
+    --gold: #8a6a3a;
+    --nav-h: 48px;
+    --ease: cubic-bezier(.22, .61, .36, 1);
+    --radius: 26px;
+    --max: 1120px;
+    --serif: "Hahmlet", "Noto Serif KR", "Nanum Myeongjo", "Batang", "Songti SC", serif;
+    --sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", Roboto, "Helvetica Neue", Arial, "Malgun Gothic", sans-serif;
+  }
+
+  html {
+    background: #000;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: #000;
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.5;
+    letter-spacing: -.01em;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  img, svg { display: block; max-width: 100%; }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-2);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 22px;
+  }
+
+  .eyebrow {
+    margin: 0;
+    font-size: .82rem;
+    font-weight: 700;
+    letter-spacing: .02em;
+    color: var(--accent-ink);
+  }
+  .eyebrow-light { color: var(--accent-2); }
+
+  h1, h2, h3, h4 {
+    margin: 0;
+    font-weight: 700;
+    letter-spacing: -.035em;
+    line-height: 1.08;
+    word-break: keep-all;
+  }
+
+  /* ---------------- nav ---------------- */
+  .nav {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 60;
+    height: calc(var(--nav-h) + env(safe-area-inset-top, 0px));
+    padding-top: env(safe-area-inset-top, 0px);
+    background: rgba(251, 251, 253, .78);
+    -webkit-backdrop-filter: saturate(180%) blur(18px);
+    backdrop-filter: saturate(180%) blur(18px);
+    border-bottom: .5px solid rgba(0, 0, 0, .12);
+    color: var(--ink);
+    transition: background .35s var(--ease), color .35s var(--ease), border-color .35s var(--ease);
+  }
+  .nav.on-dark {
+    background: rgba(0, 0, 0, .6);
+    border-bottom-color: rgba(255, 255, 255, .12);
+    color: #f5f5f7;
+  }
+  .nav-in {
+    max-width: var(--max);
+    height: var(--nav-h);
+    margin: 0 auto;
+    padding: 0 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    min-width: 0;
+    white-space: nowrap;
+  }
+  .brand-mark {
+    display: inline-grid;
+    place-items: center;
+    width: 21px;
+    height: 21px;
+    border-radius: 6px;
+    background: var(--seal, #b93a2c);
+    font-family: var(--serif);
+    font-size: 12px;
+    line-height: 1;
+    color: #fff;
+    flex: 0 0 auto;
+    transition: background .35s var(--ease);
+  }
+  .nav.on-dark .brand-mark { background: #f5f5f7; color: #b93a2c; }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    min-width: 0;
+  }
+  .nav-links a {
+    display: inline-block;
+    padding: 6px 8px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: inherit;
+    text-decoration: none;
+    opacity: .8;
+    white-space: nowrap;
+    transition: opacity .2s, background .2s;
+  }
+  .nav-links a:hover { opacity: 1; background: rgba(127, 127, 127, .14); }
+  .nav-links a[aria-current="true"] { opacity: 1; font-weight: 700; }
+
+  /* ---------------- hero ---------------- */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: #000;
+    color: #f5f5f7;
+    padding: calc(var(--nav-h) + env(safe-area-inset-top, 0px) + 54px) 0 72px;
+    text-align: center;
+  }
+  .hero-glow {
+    position: absolute;
+    left: 50%;
+    top: 44%;
+    width: min(1100px, 150vw);
+    height: min(760px, 110vw);
+    transform: translate(-50%, -50%);
+    background:
+      radial-gradient(closest-side at 50% 50%, rgba(196, 64, 47, .24), rgba(196, 64, 47, 0) 70%),
+      radial-gradient(closest-side at 28% 68%, rgba(150, 120, 70, .14), rgba(0, 0, 0, 0) 70%);
+    pointer-events: none;
+  }
+  .hero-in { position: relative; }
+  .hero-eyebrow {
+    margin: 0 0 14px;
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: .12em;
+    color: #a1a1a6;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    margin: 0 auto;
+    max-width: 15em;
+    font-size: clamp(2.1rem, 8.6vw, 5rem);
+    line-height: 1.04;
+    letter-spacing: -.045em;
+    color: #f5f5f7;
+  }
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    .hero h1 {
+      background: linear-gradient(180deg, #fff 25%, #cfcfd4 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+  }
+  .hero-sub {
+    margin: 20px auto 0;
+    max-width: 32em;
+    font-size: clamp(.98rem, 2.4vw, 1.15rem);
+    line-height: 1.6;
+    color: #a1a1a6;
+    word-break: keep-all;
+  }
+  .hero-cta {
+    margin-top: 26px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    align-items: center;
+    justify-content: center;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 11px 24px;
+    border: 0;
+    border-radius: 980px;
+    font-size: .98rem;
+    font-weight: 600;
+    letter-spacing: -.01em;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform .18s var(--ease), background .2s, box-shadow .2s, opacity .2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn:active { transform: scale(.97); }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: var(--accent-2); }
+  .btn-link { padding: 11px 4px; color: var(--accent-2); background: transparent; }
+  .btn-link span { transition: transform .2s var(--ease); }
+  .btn-link:hover span { transform: translateX(3px); }
+  .btn-ghost {
+    margin-top: 30px;
+    color: #f5f5f7;
+    border: 1px solid rgba(255, 255, 255, .3);
+    background: rgba(255, 255, 255, .04);
+  }
+  .btn-ghost:hover { background: rgba(255, 255, 255, .1); }
+
+  /* hero deck */
+  .deck {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    max-width: 330px;
+    margin: 44px auto 0;
+  }
+  .flip {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 5 / 7;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    perspective: 1000px;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform .45s var(--ease);
+  }
+  .flip-inner {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transition: transform .7s var(--ease);
+  }
+  .flip[aria-pressed="true"] .flip-inner { transform: rotateY(180deg); }
+  .flip:hover { transform: translateY(-4px); }
+  .flip:active { transform: translateY(-1px) scale(.985); }
+
+  .face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    overflow: hidden;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+  .face.front {
+    background:
+      radial-gradient(120% 90% at 50% 0%, #fff 40%, var(--paper) 100%);
+    border: 1px solid rgba(0, 0, 0, .08);
+    box-shadow: 0 22px 44px -22px rgba(0, 0, 0, .75), 0 2px 10px rgba(0, 0, 0, .18);
+    color: var(--ink);
+  }
+  .face.front::after {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 1px solid rgba(122, 100, 66, .26);
+    border-radius: 7px;
+    pointer-events: none;
+  }
+  .face.back {
+    transform: rotateY(180deg);
+    background: linear-gradient(155deg, #2b2b30, #121214 75%);
+    border: 1px solid rgba(255, 255, 255, .12);
+    box-shadow: 0 22px 44px -22px rgba(0, 0, 0, .9), 0 2px 10px rgba(0, 0, 0, .3);
+    color: #f5f5f7;
+  }
+  .idx {
+    position: absolute;
+    top: 9px;
+    left: 11px;
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    color: #a9a297;
+    font-variant-numeric: tabular-nums;
+  }
+  .hanja {
+    font-family: var(--serif);
+    font-size: clamp(2.6rem, 12vw, 3.5rem);
+    font-weight: 600;
+    line-height: 1;
+  }
+  .hun {
+    margin-top: 8px;
+    padding: 0 6px;
+    font-size: clamp(.7rem, 2.6vw, .9rem);
+    font-weight: 600;
+    letter-spacing: .02em;
+    color: #55524c;
+    text-align: center;
+    word-break: keep-all;
+  }
+  .back .hanja-sm {
+    position: absolute;
+    top: 9px;
+    left: 11px;
+    font-family: var(--serif);
+    font-size: .92rem;
+    color: rgba(255, 255, 255, .42);
+  }
+  .back .en {
+    padding: 0 10px;
+    font-family: "Bodoni Moda", Georgia, "Times New Roman", serif;
+    font-size: clamp(.9rem, 3.4vw, 1.1rem);
+    line-height: 1.3;
+    letter-spacing: .015em;
+    text-align: center;
+  }
+  .back .es {
+    margin-top: 5px;
+    padding: 0 10px;
+    font-size: clamp(.68rem, 2.6vw, .78rem);
+    line-height: 1.3;
+    color: rgba(255, 255, 255, .5);
+    text-align: center;
+    word-break: keep-all;
+  }
+  .back .hun-sm {
+    margin-top: 7px;
+    font-size: .64rem;
+    letter-spacing: .02em;
+    color: rgba(255, 255, 255, .45);
+  }
+
+  .deck-hint {
+    margin: 22px 0 0;
+    font-size: .8rem;
+    letter-spacing: .01em;
+    color: #86868b;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .deck-hint::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent-2);
+  }
+
+  /* ---------------- sections ---------------- */
+  .section { padding: 84px 0; }
+  .light { background: var(--light); }
+  .sec-head {
+    max-width: 660px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .sec-head h2, .split-copy h2 {
+    margin-top: 12px;
+    font-size: clamp(1.9rem, 5vw, 3.1rem);
+    line-height: 1.1;
+  }
+  .lead {
+    margin: 18px auto 0;
+    max-width: 34em;
+    font-size: 1.02rem;
+    line-height: 1.6;
+    color: var(--ink-2);
+    word-break: keep-all;
+  }
+  .split-copy .lead { margin-left: 0; }
+
+  .split {
+    display: grid;
+    gap: 52px;
+    align-items: center;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .split-copy { min-width: 0; }
+
+  /* language lists */
+  .modes {
+    margin: 28px 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 9px;
+    max-width: 420px;
+  }
+  .mode {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 11px 16px;
+    border-radius: 16px;
+    border: 1px solid transparent;
+    background: #f2f2f4;
+    transition: background .3s var(--ease), border-color .3s var(--ease), box-shadow .3s var(--ease);
+  }
+  .mode[data-on="true"] {
+    background: #fff;
+    border-color: rgba(0, 0, 0, .08);
+    box-shadow: 0 8px 24px -14px rgba(0, 0, 0, .35);
+  }
+  .mode .m-h {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    line-height: 1;
+    color: var(--ink);
+    width: 32px;
+    text-align: center;
+    flex: 0 0 auto;
+  }
+  .mode .m-t { display: flex; flex-direction: column; min-width: 0; }
+  .mode b { font-size: .96rem; font-weight: 600; letter-spacing: -.01em; }
+  .mode em {
+    font-style: normal;
+    font-size: .76rem;
+    color: var(--ink-3);
+    letter-spacing: .01em;
+  }
+
+  .phone-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+  }
+  section[id] { scroll-margin-top: calc(var(--nav-h) + env(safe-area-inset-top, 0px) + 10px); }
+
+  /* segmented control */
+  .seg {
+    display: inline-flex;
+    gap: 2px;
+    padding: 2px;
+    border-radius: 11px;
+    background: #e8e8ed;
+    max-width: 100%;
+  }
+  .seg button {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    padding: 7px 14px;
+    border-radius: 9px;
+    font-size: .83rem;
+    font-weight: 600;
+    letter-spacing: -.01em;
+    color: #3a3a3c;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background .22s var(--ease), color .22s, box-shadow .22s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .seg button[aria-pressed="true"] {
+    background: #fff;
+    color: var(--ink);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .14), 0 0 0 .5px rgba(0, 0, 0, .05);
+  }
+
+  /* phone */
+  .phone {
+    width: min(240px, 72vw);
+    padding: 8px;
+    border-radius: 40px;
+    background: linear-gradient(150deg, #46464c, #0d0d0f 70%);
+    box-shadow: 0 34px 70px -34px rgba(0, 0, 0, .6), 0 0 0 1px rgba(0, 0, 0, .3);
+  }
+  .phone-screen {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 11px 12px;
+    border-radius: 32px;
+    aspect-ratio: 9 / 16.9;
+    background:
+      radial-gradient(90% 60% at 50% 0%, #ffffff 30%, var(--paper) 100%);
+    overflow: hidden;
+  }
+  .ph-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: .01em;
+    color: #8a857c;
+  }
+  .ph-app { display: inline-flex; align-items: center; gap: 5px; min-width: 0; }
+  .ph-app::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex: 0 0 auto;
+  }
+  .ph-set { color: #b3ada1; flex: 0 0 auto; }
+  .pv-card {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, .07);
+    box-shadow: 0 12px 26px -18px rgba(0, 0, 0, .45);
+    overflow: hidden;
+    padding: 14px 8px 12px;
+  }
+  .pv-card::after {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 1px solid rgba(122, 100, 66, .22);
+    border-radius: 7px;
+    pointer-events: none;
+  }
+  .pv-idx {
+    position: absolute;
+    top: 11px;
+    left: 12px;
+    font-size: 8.5px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    color: #b0a99d;
+    font-variant-numeric: tabular-nums;
+  }
+  .pv-hanja {
+    font-family: var(--serif);
+    font-size: 4rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .pv-lines {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    width: 100%;
+  }
+  .pv-lines span {
+    text-align: center;
+    word-break: keep-all;
+    transition: color .3s var(--ease), opacity .3s var(--ease), transform .3s var(--ease);
+  }
+  .pv-ko { font-size: .86rem; font-weight: 700; color: #55524c; letter-spacing: .02em; }
+  .pv-en { font-family: "Bodoni Moda", Georgia, serif; font-size: .85rem; letter-spacing: .02em; color: #3a3a3c; }
+  .pv-es { font-size: .72rem; letter-spacing: .01em; color: #86868b; }
+  .pv-card[data-lang="ko"] .pv-ko { color: var(--accent-ink); font-size: .95rem; }
+  .pv-card[data-lang="ko"] .pv-en, .pv-card[data-lang="ko"] .pv-es { opacity: .55; }
+  .pv-card[data-lang="en"] .pv-en { color: var(--accent-ink); font-size: .95rem; }
+  .pv-card[data-lang="en"] .pv-ko, .pv-card[data-lang="en"] .pv-es { opacity: .55; }
+  .pv-card[data-lang="es"] .pv-es { color: var(--accent-ink); font-size: .9rem; }
+  .pv-card[data-lang="es"] .pv-ko { opacity: .55; }
+  .ph-foot {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 8.5px;
+    color: #a8a294;
+    letter-spacing: .02em;
+  }
+  .ph-track {
+    flex: 1;
+    height: 3px;
+    border-radius: 99px;
+    background: rgba(0, 0, 0, .08);
+    overflow: hidden;
+  }
+  .ph-track i {
+    display: block;
+    height: 100%;
+    border-radius: 99px;
+    background: var(--accent);
+  }
+
+  /* ---------------- bento ---------------- */
+  .bento-section { background: var(--gray); }
+  .bento {
+    margin-top: 44px;
+    display: grid;
+    gap: 14px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tile-d { display: grid; gap: 20px; }
+  .d-copy { min-width: 0; }
+  .d-visual { min-width: 0; max-width: 520px; }
+  .tile-c { display: flex; flex-direction: column; }
+  .tile-c .edge-demo { margin-top: auto; }
+  .tile {
+    position: relative;
+    min-width: 0;
+    padding: 26px 24px 28px;
+    border-radius: var(--radius);
+    background: #fff;
+    overflow: hidden;
+    transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+  }
+  .tile:hover { transform: translateY(-2px); box-shadow: 0 18px 40px -26px rgba(0, 0, 0, .4); }
+  .tile-dark { background: #1d1d1f; color: #f5f5f7; }
+  .tile-kicker {
+    margin: 0 0 9px;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .02em;
+    color: var(--accent-ink);
+  }
+  .tile-dark .tile-kicker { color: var(--accent-2); }
+  .tile h3 {
+    font-size: clamp(1.4rem, 3.2vw, 1.85rem);
+    line-height: 1.16;
+  }
+  .tile-p {
+    margin: 11px 0 0;
+    max-width: 34em;
+    font-size: .92rem;
+    line-height: 1.6;
+    color: var(--ink-2);
+    word-break: keep-all;
+  }
+  .tile-dark .tile-p { color: #a1a1a6; }
+
+  .tile-a { display: flex; flex-direction: column; }
+  .tile-a .tile-flex {
+    display: flex;
+    flex: 1;
+    width: 100%;
+    gap: 20px;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+  .tile-a .tile-copy { min-width: 0; }
+  .big-num {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    margin-top: 18px;
+  }
+  .big-num b {
+    font-family: "Bodoni Moda", Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(2.2rem, 6vw, 3.2rem);
+    line-height: 1;
+    letter-spacing: -.02em;
+    color: var(--ink);
+  }
+  .big-num span { font-size: .8rem; color: var(--ink-2); letter-spacing: .02em; }
+
+  .mini-deck {
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+    padding: 12px 4px 4px;
+  }
+  .mini {
+    width: 58px;
+    aspect-ratio: 5 / 7;
+    margin-left: -17px;
+    border-radius: 7px;
+    background: linear-gradient(160deg, #fff, var(--paper));
+    border: 1px solid rgba(0, 0, 0, .1);
+    box-shadow: 0 8px 18px -10px rgba(0, 0, 0, .5);
+    display: grid;
+    place-items: center;
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: #2a2620;
+    transform: rotate(-7deg);
+  }
+  .mini:nth-child(1) { margin-left: 0; transform: rotate(-9deg) translateY(6px); }
+  .mini:nth-child(2) { transform: rotate(-3deg) translateY(2px); }
+  .mini:nth-child(3) { transform: rotate(3deg) translateY(2px); }
+  .mini:nth-child(4) { transform: rotate(9deg) translateY(6px); }
+
+  /* ratio diagram */
+  .tile-b { display: flex; flex-direction: column; }
+  .tile-b .ratio-wrap {
+    display: flex;
+    align-items: flex-end;
+    gap: 30px;
+    margin-top: auto;
+    padding-top: 24px;
+  }
+  .ratio-box {
+    position: relative;
+    flex: 0 0 auto;
+    padding: 0 20px 22px 0;
+  }
+  .ratio {
+    position: relative;
+    width: 112px;
+    aspect-ratio: 5 / 7;
+    border-radius: 9px;
+    background:
+      radial-gradient(120% 90% at 50% 0%, #fff 40%, var(--paper) 100%);
+    border: 1px solid rgba(0, 0, 0, .1);
+    box-shadow: 0 12px 26px -18px rgba(0, 0, 0, .5);
+  }
+  .ratio::before, .ratio::after {
+    content: "";
+    position: absolute;
+    background: #c3c3c8;
+  }
+  .ratio::before { left: 0; right: 0; bottom: -10px; height: 1px; }
+  .ratio::after { top: 0; bottom: 0; right: -10px; width: 1px; }
+  .ratio-box .rl {
+    position: absolute;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    color: #8b8b90;
+  }
+  .ratio-box .rl-w { bottom: 0; left: 0; width: 112px; text-align: center; }
+  .ratio-box .rl-h { right: 0; top: 50%; transform: translateY(-50%); }
+  .ratio .r-h {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-family: var(--serif);
+    font-size: 1.9rem;
+    color: #2a2620;
+  }
+  .ratio-note { min-width: 0; }
+  .ratio-note b {
+    display: block;
+    font-family: "Bodoni Moda", Georgia, serif;
+    font-weight: 400;
+    font-size: 1.9rem;
+    line-height: 1;
+    letter-spacing: -.01em;
+    color: var(--ink);
+  }
+  .ratio-note span {
+    display: block;
+    margin-top: 6px;
+    font-size: .76rem;
+    line-height: 1.5;
+    color: var(--ink-2);
+    word-break: keep-all;
+  }
+
+  /* edge diagram */
+  .edge-demo {
+    position: relative;
+    width: min(196px, 58%);
+    aspect-ratio: 5 / 7;
+    margin: 20px auto 4px;
+    border-radius: 15px;
+    background:
+      radial-gradient(120% 90% at 50% 0%, #fff 40%, var(--paper) 100%);
+    border: 1px solid rgba(0, 0, 0, .09);
+    box-shadow: 0 16px 32px -22px rgba(0, 0, 0, .45);
+  }
+  .edge-demo::after {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 1px solid rgba(122, 100, 66, .22);
+    border-radius: 9px;
+    pointer-events: none;
+  }
+  .ed-zone {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    border-radius: 7px;
+    background: rgba(196, 64, 47, .07);
+    border: 1px dashed rgba(196, 64, 47, .3);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    color: var(--accent-ink);
+    text-align: center;
+    line-height: 1.15;
+    padding: 2px;
+    z-index: 1;
+  }
+  .ed-top { top: 6px; left: 15%; right: 15%; height: 15%; }
+  .ed-bottom { bottom: 6px; left: 15%; right: 15%; height: 15%; }
+  .ed-left { left: 6px; top: 24%; bottom: 24%; width: 13%; font-size: 13px; }
+  .ed-right { right: 6px; top: 24%; bottom: 24%; width: 13%; font-size: 13px; }
+  .ed-center {
+    position: absolute;
+    inset: 25% 20%;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 4px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, .7);
+    border: 1px solid rgba(0, 0, 0, .06);
+    z-index: 1;
+  }
+  .ed-center b {
+    font-family: var(--serif);
+    font-size: 1.9rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .ed-center em {
+    font-style: normal;
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    color: var(--ink-3);
+  }
+
+  .rows {
+    margin: 18px 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 8px;
+  }
+  .rows li {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 11px;
+    border-radius: 11px;
+    background: #f5f5f7;
+  }
+  .r-h {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    line-height: 1;
+    text-align: center;
+    color: var(--ink);
+  }
+  .r-k { font-size: .84rem; font-weight: 600; color: #3a3a3c; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .r-e { font-family: "Bodoni Moda", Georgia, serif; font-size: .76rem; color: var(--ink-3); letter-spacing: .02em; text-align: right; white-space: nowrap; }
+
+  .mock { margin-top: 16px; }
+  .mock-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: .76rem;
+    color: var(--ink-2);
+    letter-spacing: .01em;
+  }
+  .mock-num { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--ink); }
+  .bar {
+    margin-top: 8px;
+    height: 7px;
+    border-radius: 99px;
+    background: #ececf0;
+    overflow: hidden;
+  }
+  .bar i {
+    display: block;
+    width: 37%;
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--accent), #f0a084);
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 13px; }
+  .chip {
+    padding: 5px 11px;
+    border-radius: 980px;
+    border: 1px solid var(--line-2);
+    font-size: .72rem;
+    color: #3a3a3c;
+    letter-spacing: .01em;
+  }
+  .mock-note {
+    margin: 11px 0 0;
+    font-size: .66rem;
+    letter-spacing: .02em;
+    color: #a1a1a6;
+  }
+  .tile-dark .mock-row { color: #a1a1a6; }
+  .tile-dark .mock-num { color: #f5f5f7; }
+  .tile-dark .bar { background: rgba(255, 255, 255, .14); }
+  .tile-dark .chip { color: #d2d2d7; border-color: rgba(255, 255, 255, .2); }
+  .tile-dark .mock-note { color: #86868b; }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 18px;
+    padding: 6px 12px;
+    border-radius: 980px;
+    background: rgba(255, 255, 255, .1);
+    border: 1px solid rgba(255, 255, 255, .14);
+    font-size: .76rem;
+    font-weight: 600;
+    letter-spacing: -.01em;
+    color: #f5f5f7;
+  }
+  .badge svg { flex: 0 0 auto; }
+  .tile-fine {
+    margin: 12px 0 0;
+    font-size: .72rem;
+    line-height: 1.55;
+    color: #86868b;
+    word-break: keep-all;
+  }
+
+  /* ---------------- try ---------------- */
+  .try-section {
+    background: var(--white);
+    padding-bottom: 96px;
+  }
+  .try-top {
+    margin: 30px auto 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    align-items: center;
+    justify-content: center;
+  }
+  .mode-btns { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .pill {
+    appearance: none;
+    min-height: 34px;
+    padding: 7px 15px;
+    border-radius: 980px;
+    border: 1px solid var(--line-2);
+    background: #fff;
+    color: #3a3a3c;
+    font-size: .82rem;
+    font-weight: 600;
+    letter-spacing: -.01em;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background .2s, color .2s, border-color .2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .pill:hover { background: #f5f5f7; }
+  .pill[aria-pressed="true"] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+  .pill:disabled { opacity: .45; cursor: default; }
+  .pill-reset { border-style: dashed; }
+
+  .try-stage-wrap {
+    margin: 30px auto 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+  .stage {
+    position: relative;
+    width: min(320px, 78vw);
+    aspect-ratio: 5 / 7;
+    perspective: 1400px;
+    touch-action: pan-y;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .stage-scene {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transition: transform .62s var(--ease);
+    will-change: transform;
+  }
+  .stage.flipped .stage-scene { transform: rotateY(180deg); }
+  .stage.slide-out-r { animation: slideOutR .34s var(--ease) forwards; }
+  .stage.slide-out-l { animation: slideOutL .34s var(--ease) forwards; }
+  .stage.enter-r { animation: enterR .34s var(--ease) both; }
+  .stage.enter-l { animation: enterL .34s var(--ease) both; }
+  @keyframes slideOutR {
+    from { opacity: 1; transform: translateX(0) scale(1); }
+    to { opacity: 0; transform: translateX(26%) scale(.96); }
+  }
+  @keyframes slideOutL {
+    from { opacity: 1; transform: translateX(0) scale(1); }
+    to { opacity: 0; transform: translateX(-26%) scale(.96); }
+  }
+  @keyframes enterR {
+    from { opacity: 0; transform: translateX(-26%) scale(.96); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes enterL {
+    from { opacity: 0; transform: translateX(26%) scale(.96); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .card2 {
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    overflow: hidden;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 34px 20px 26px;
+    user-select: none;
+  }
+  .card2.front2 {
+    background:
+      radial-gradient(120% 90% at 50% 0%, #fff 38%, var(--paper) 100%);
+    border: 1px solid rgba(0, 0, 0, .09);
+    box-shadow: 0 30px 60px -36px rgba(0, 0, 0, .55), 0 2px 8px rgba(0, 0, 0, .06);
+    color: var(--ink);
+  }
+  .card2.front2::after {
+    content: "";
+    position: absolute;
+    inset: 11px;
+    border: 1px solid rgba(122, 100, 66, .24);
+    border-radius: 12px;
+    pointer-events: none;
+  }
+  .card2.back2 {
+    transform: rotateY(180deg);
+    background: linear-gradient(157deg, #303036, #18181b 72%);
+    border: 1px solid rgba(255, 255, 255, .14);
+    box-shadow: 0 30px 60px -36px rgba(0, 0, 0, .8);
+    color: #f5f5f7;
+    justify-content: center;
+  }
+  .card2.back2::after {
+    content: "";
+    position: absolute;
+    inset: 11px;
+    border: 1px solid rgba(255, 255, 255, .07);
+    border-radius: 12px;
+    pointer-events: none;
+  }
+  .card2 .c-idx {
+    position: absolute;
+    top: 14px;
+    left: 17px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    color: #b0a99d;
+    font-variant-numeric: tabular-nums;
+  }
+  .card2.back2 .c-idx { color: rgba(255, 255, 255, .4); }
+  .card2 .c-idx-h {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    font-family: var(--serif);
+    font-size: 1rem;
+    line-height: 1;
+    color: rgba(255, 255, 255, .42);
+  }
+  .card2 .c-big {
+    font-family: var(--serif);
+    font-size: clamp(5.2rem, 23vw, 7.6rem);
+    font-weight: 600;
+    line-height: 1;
+  }
+  .card2 .c-corner {
+    position: absolute;
+    font-family: var(--serif);
+    font-size: 1rem;
+    line-height: 1;
+    color: #a9a297;
+  }
+  .card2 .c-corner.tl { top: 32px; left: 17px; }
+  .card2 .c-corner.br { bottom: 26px; right: 17px; transform: rotate(180deg); }
+  .card2 .c-seal {
+    position: absolute;
+    bottom: 22px;
+    left: 18px;
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border-radius: 4px;
+    background: rgba(196, 64, 47, .88);
+    color: #fff7ec;
+    font-family: var(--serif);
+    font-size: 15px;
+    line-height: 1;
+    transform: rotate(-6deg);
+    box-shadow: inset 0 0 0 1.5px rgba(255, 247, 236, .5);
+  }
+  .card2 .c-hun {
+    margin-top: 16px;
+    font-size: clamp(1rem, 4.4vw, 1.2rem);
+    font-weight: 600;
+    letter-spacing: .04em;
+    color: #55524c;
+  }
+  .card2.back2 .c-hun {
+    margin-top: 0;
+    font-size: clamp(1.3rem, 6vw, 1.7rem);
+    color: #f5f5f7;
+    letter-spacing: .06em;
+  }
+  .card2 .c-rule {
+    display: block;
+    width: 46px;
+    height: 2px;
+    margin: 18px auto;
+    border-radius: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent) 20%, var(--accent) 80%, transparent);
+    opacity: .65;
+  }
+  .card2 .c-en {
+    font-family: "Bodoni Moda", Georgia, "Times New Roman", serif;
+    font-size: clamp(1.25rem, 5.4vw, 1.6rem);
+    line-height: 1.3;
+    letter-spacing: .02em;
+    text-align: center;
+    word-break: keep-all;
+  }
+  .card2 .c-es {
+    margin-top: 8px;
+    font-size: clamp(1rem, 4.4vw, 1.15rem);
+    line-height: 1.4;
+    color: rgba(255, 255, 255, .55);
+    text-align: center;
+    word-break: keep-all;
+  }
+  .card2 .c-hun-sm {
+    margin-top: 10px;
+    font-size: .8rem;
+    letter-spacing: .02em;
+    color: rgba(255, 255, 255, .45);
+  }
+  .card2 .c-en.dim { color: rgba(255, 255, 255, .55); }
+  .try-stage-wrap[data-lang="es"] .c-es { color: #f5f5f7; }
+  .card2 .c-hun-sm.on { color: rgba(255, 255, 255, .8); }
+  .try-stage-wrap[data-lang="es"] .c-es { display: block; }
+  .try-stage-wrap:not([data-lang="es"]) .c-es { display: none; }
+
+  /* tap zones */
+  .zones {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+  }
+  .zone {
+    position: absolute;
+    appearance: none;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .zone:focus-visible { outline: 2px solid var(--accent-2); outline-offset: -3px; }
+  .z-top { top: 0; left: 16%; right: 16%; height: 14%; }
+  .z-bottom { bottom: 0; left: 16%; right: 16%; height: 14%; }
+  .z-left { left: 0; top: 18%; bottom: 18%; width: 18%; }
+  .z-right { right: 0; top: 18%; bottom: 18%; width: 18%; }
+  .z-center { inset: 22% 20%; border-radius: 16px; }
+  .zlabel {
+    pointer-events: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 980px;
+    background: rgba(29, 29, 31, .82);
+    color: #fff;
+    font-size: .7rem;
+    font-weight: 600;
+    letter-spacing: -.01em;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(3px);
+    transition: opacity .22s var(--ease), transform .22s var(--ease);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+  .z-top .zlabel { transform: translateY(-3px); }
+  .z-bottom .zlabel { transform: translateY(3px); }
+  .zone:hover, .zone:focus-visible { background: transparent; }
+  .zone:focus-visible { outline: 1.5px solid var(--accent-2); outline-offset: -4px; }
+  .zone:hover .zlabel, .zone:focus-visible .zlabel { opacity: 1; transform: none; }
+  .z-left .zlabel span, .z-right .zlabel span { font-size: .9rem; line-height: 1; }
+
+  .try-mid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+  }
+  .try-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    width: 100%;
+    max-width: 420px;
+  }
+  .round {
+    flex: 0 0 auto;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid var(--line-2);
+    background: #fff;
+    color: var(--ink);
+    cursor: pointer;
+    transition: background .2s, opacity .2s, transform .18s var(--ease);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .round:hover { background: #f5f5f7; }
+  .round:active { transform: scale(.94); }
+  .round:disabled { opacity: .3; cursor: default; }
+  .try-label {
+    font-size: .82rem;
+    font-weight: 600;
+    letter-spacing: .01em;
+    color: #3a3a3c;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .try-count {
+    font-size: .74rem;
+    color: var(--ink-3);
+    letter-spacing: .02em;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+  .try-bar {
+    width: min(320px, 78vw);
+    height: 3px;
+    margin-top: 2px;
+    border-radius: 99px;
+    background: #ececf0;
+    overflow: hidden;
+  }
+  .try-bar i {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: 99px;
+    background: var(--accent);
+    transition: width .3s var(--ease);
+  }
+  .try-hint {
+    margin: 6px 0 0;
+    text-align: center;
+    font-size: .76rem;
+    line-height: 1.6;
+    color: var(--ink-3);
+    letter-spacing: .01em;
+    max-width: 34em;
+  }
+  .try-hint kbd {
+    font-family: inherit;
+    font-size: .72rem;
+    padding: 1px 5px;
+    border-radius: 4px;
+    border: 1px solid var(--line-2);
+    background: #f5f5f7;
+    color: #3a3a3c;
+  }
+  .try-status {
+    min-height: 1.3em;
+    max-width: 90%;
+    font-size: .78rem;
+    color: var(--ink-3);
+    text-align: center;
+    letter-spacing: .01em;
+  }
+  .try-caption {
+    margin: 0;
+    font-size: .7rem;
+    letter-spacing: .04em;
+    color: #a1a1a6;
+    text-align: center;
+  }
+  .try-status.warn { color: var(--accent-ink); font-weight: 600; }
+  .hint-mob { display: none; }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 24px);
+    transform: translate(-50%, 12px);
+    z-index: 80;
+    padding: 11px 20px;
+    border-radius: 980px;
+    background: rgba(29, 29, 31, .92);
+    color: #fff;
+    font-size: .84rem;
+    font-weight: 600;
+    letter-spacing: -.01em;
+    white-space: nowrap;
+    max-width: calc(100vw - 32px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .22s var(--ease), transform .22s var(--ease);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ---------------- guide ---------------- */
+  .guide-section { background: var(--light); }
+  .guide-tabs {
+    margin: 28px auto 0;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .g-tab {
+    appearance: none;
+    min-height: 38px;
+    padding: 8px 18px;
+    border-radius: 980px;
+    border: 1px solid var(--line-2);
+    background: #fff;
+    color: #3a3a3c;
+    font-size: .86rem;
+    font-weight: 600;
+    letter-spacing: -.01em;
+    cursor: pointer;
+    transition: background .2s, color .2s, border-color .2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .g-tab:hover { background: #f2f2f4; }
+  .g-tab[aria-selected="true"] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+  .g-panels {
+    max-width: 620px;
+    margin: 26px auto 0;
+    display: grid;
+    gap: 10px;
+    counter-reset: sec;
+  }
+  .g-card {
+    padding: 20px 22px;
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, .06);
+    border-radius: 20px;
+  }
+  .g-card h3 {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin: 0 0 8px;
+    font-size: 1.02rem;
+    font-weight: 700;
+    letter-spacing: -.02em;
+  }
+  .g-card h3::before {
+    counter-increment: sec;
+    content: counter(sec);
+    flex: 0 0 auto;
+    width: 24px;
+    height: 24px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(196, 64, 47, .1);
+    color: var(--accent-ink);
+    font-size: .78rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .g-card ul {
+    margin: 0;
+    padding-left: 18px;
+  }
+  .g-card li {
+    margin: 5px 0;
+    font-size: .9rem;
+    line-height: 1.65;
+    color: #3c4043;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  .g-panel[hidden] { display: none; }
+  .g-note {
+    margin: 22px auto 0;
+    text-align: center;
+    font-size: .76rem;
+    color: var(--ink-3);
+    letter-spacing: .01em;
+  }
+
+  /* ---------------- release ---------------- */
+  .release {
+    background: #000;
+    color: #f5f5f7;
+    text-align: center;
+    padding: 92px 0 100px;
+  }
+  .release-in { max-width: 640px; margin: 0 auto; }
+  .release h2 {
+    margin-top: 12px;
+    font-size: clamp(2rem, 5.4vw, 3.3rem);
+    color: #f5f5f7;
+  }
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    .release h2 {
+      background: linear-gradient(180deg, #fff 25%, #cfcfd4 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+  }
+  .release-lead {
+    margin: 20px auto 0;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: #a1a1a6;
+    word-break: keep-all;
+  }
+  .steps {
+    margin: 30px auto 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 1px;
+    max-width: 400px;
+    border-radius: 16px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, .08);
+    text-align: left;
+  }
+  .steps li {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 14px 18px;
+    background: #111113;
+    font-size: .9rem;
+    color: #d2d2d7;
+    letter-spacing: -.01em;
+  }
+  .ck {
+    flex: 0 0 auto;
+    width: 20px;
+    height: 20px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(196, 64, 47, .18);
+    color: var(--accent-2);
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .ck-now { color: #8e8e93; background: rgba(255, 255, 255, .07); letter-spacing: .04em; }
+
+  /* ---------------- footer ---------------- */
+  footer {
+    background: var(--gray);
+    color: var(--ink-2);
+    font-size: .76rem;
+    line-height: 1.65;
+    padding: 40px 0 calc(34px + env(safe-area-inset-bottom, 0px));
+  }
+  .foot {
+    display: grid;
+    gap: 26px;
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: 24px;
+  }
+  .foot-brand p { margin: 10px 0 0; max-width: 30em; color: var(--ink-3); }
+  .foot-mark {
+    display: inline-grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: var(--accent-ink);
+    color: #fff;
+    font-family: var(--serif);
+    font-size: 14px;
+  }
+  .foot-brand b { font-size: .86rem; color: var(--ink); letter-spacing: -.01em; }
+  .foot-col { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .foot-col h4 {
+    margin: 0 0 3px;
+    font-size: .74rem;
+    font-weight: 700;
+    letter-spacing: .02em;
+    color: var(--ink);
+  }
+  .foot-col a { color: var(--ink-2); text-decoration: none; width: fit-content; }
+  .foot-col a:hover { color: var(--ink); text-decoration: underline; }
+  .foot-col span { color: var(--ink-3); }
+  .foot-legal {
+    border-top: 1px solid var(--line-2);
+    padding-top: 16px;
+    color: var(--ink-3);
+  }
+  .foot-legal p { margin: 0 0 4px; }
+
+  /* ---------------- reveal ---------------- */
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity .7s var(--ease), transform .7s var(--ease);
+  }
+  .js [data-reveal].in { opacity: 1; transform: none; }
+
+  /* ---------------- responsive ---------------- */
+  @media (max-width: 380px) {
+    .brand-long { display: none; }
+  }
+  @media (min-width: 381px) {
+    .hero h1 { font-size: clamp(2.5rem, 7.4vw, 5rem); }
+  }
+  @media (max-width: 470px) {
+    .nav-in { padding: 0 14px; }
+    .nav-links { gap: 0; }
+    .nav-links a { padding: 6px 5px; font-size: 11.5px; }
+    .wrap { padding: 0 18px; }
+    .tile { padding: 24px 20px 26px; }
+    .stage { width: min(300px, 80vw); }
+  }
+  @media (max-width: 719px) {
+    .hint-desk { display: none; }
+    .hint-mob { display: inline; }
+    .tile-a .tile-flex { flex-direction: column; align-items: flex-start; }
+    .mini-deck { align-self: flex-end; margin-top: 2px; }
+  }
+  @media (min-width: 720px) {
+    .deck {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      max-width: 680px;
+    }
+    .flip:nth-child(1) { transform: rotate(-6deg) translateY(10px); }
+    .flip:nth-child(2) { transform: rotate(-2deg); }
+    .flip:nth-child(3) { transform: rotate(2deg); }
+    .flip:nth-child(4) { transform: rotate(6deg) translateY(10px); }
+    .flip:nth-child(1):hover { transform: rotate(-6deg) translateY(4px); }
+    .flip:nth-child(2):hover { transform: rotate(-2deg) translateY(-6px); }
+    .flip:nth-child(3):hover { transform: rotate(2deg) translateY(-6px); }
+    .flip:nth-child(4):hover { transform: rotate(6deg) translateY(4px); }
+    .hero { padding: calc(var(--nav-h) + env(safe-area-inset-top, 0px) + 76px) 0 92px; }
+    .section { padding: 100px 0; }
+    .split { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 40px; }
+    .phone { width: 280px; }
+
+    .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tile-a { grid-column: span 2; }
+    .tile-b { grid-column: span 1; }
+    .tile-c { grid-column: span 1; }
+    .tile-d { grid-column: span 2; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 30px; }
+    .tile { padding: 30px 28px 32px; }
+
+    .stage { width: 320px; }
+    .foot { grid-template-columns: 2fr 1fr 1fr; gap: 24px; }
+  }
+  @media (min-width: 1040px) {
+    .phone { width: 292px; }
+    .stage { width: 360px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important;
+    }
+    .js [data-reveal] { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#overview" aria-label="스마트 카드 천자문, 맨 위로">
+      <span class="brand-mark" aria-hidden="true">千</span>
+      <span class="brand-name"><span class="brand-long">스마트 카드 </span>천자문</span>
+    </a>
+    <nav class="nav-links" aria-label="주요 섹션">
+      <a href="#languages" data-nav="languages">세 언어</a>
+      <a href="#features" data-nav="features">기능</a>
+      <a href="#try" data-nav="try">카드 체험</a>
+      <a href="#guide" data-nav="guide">사용설명서</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ================= HERO ================= -->
+  <section id="overview" class="hero" data-theme="dark">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="wrap hero-in">
+      <p class="hero-eyebrow">千字文 · 1,000자 · 포커 카드 4장 · 3개 언어</p>
+      <h1>천 자를 여는<br>가장 스마트한 네 장.</h1>
+      <p class="hero-sub">한자 한 글자에 훈·음, 영어, 스페인어 뜻까지. 카드 가장자리를 톡 누르면 저장하고, 되돌리고, 넘깁니다.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#try">카드 체험하기</a>
+        <a class="btn btn-link" href="#guide">사용설명서 <span aria-hidden="true">›</span></a>
+      </div>
+      <div class="deck" id="heroDeck" aria-label="天 地 玄 黃 카드 네 장"></div>
+      <p class="deck-hint">카드를 눌러 뒤집어 보세요</p>
+    </div>
+  </section>
+
+  <!-- ================= THREE LANGUAGES ================= -->
+  <section id="languages" class="section light" data-theme="light">
+    <div class="wrap split">
+      <div class="split-copy" data-reveal>
+        <p class="eyebrow">세 개의 언어</p>
+        <h2>하나의 한자에<br>세 갈래의 뜻.</h2>
+        <p class="lead">같은 카드 뒷면에 훈·음과 영어, 스페인어 뜻이 함께 담깁니다. 배우는 사람의 언어로 한 번 더 읽으면 뜻이 오래 남습니다.</p>
+        <ul class="modes" id="modes">
+          <li class="mode" data-mode="ko" data-on="true">
+            <span class="m-h" aria-hidden="true">天</span>
+            <span class="m-t"><b>하늘 천</b><em>한국어 훈·음으로 배우기</em></span>
+          </li>
+          <li class="mode" data-mode="en" data-on="false">
+            <span class="m-h" aria-hidden="true">天</span>
+            <span class="m-t"><b>sky</b><em>Learn with English meanings</em></span>
+          </li>
+          <li class="mode" data-mode="es" data-on="false">
+            <span class="m-h" aria-hidden="true">天</span>
+            <span class="m-t"><b>cielo</b><em>Aprende con significados en español</em></span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="phone-col">
+        <div class="seg" role="group" aria-label="카드 언어 선택">
+          <button type="button" data-ph-btn="ko" aria-pressed="true">한국어</button>
+          <button type="button" data-ph-btn="en" aria-pressed="false">English</button>
+          <button type="button" data-ph-btn="es" aria-pressed="false">Español</button>
+        </div>
+        <div class="phone" data-reveal>
+          <div class="phone-screen">
+            <div class="ph-bar">
+              <span class="ph-app">스마트 카드 천자문</span>
+              <span class="ph-set">250세트</span>
+            </div>
+            <div class="pv-card" id="pvCard" data-lang="ko">
+              <span class="pv-idx">001</span>
+              <span class="pv-hanja" aria-hidden="true">天</span>
+              <span class="pv-lines">
+                <span class="pv-ko">하늘 천</span>
+                <span class="pv-en">sky</span>
+                <span class="pv-es">cielo</span>
+              </span>
+            </div>
+            <div class="ph-foot">
+              <span class="ph-track"><i style="width:4%"></i></span>
+              <span class="ph-count">001 / 1,000</span>
+            </div>
+          </div>
+        </div>
+        <p class="try-hint" style="margin:0;font-size:.74rem">언어를 바꾸면 카드 뒷면의 뜻이 바뀝니다</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= BENTO ================= -->
+  <section id="features" class="section bento-section" data-theme="light">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">기능</p>
+        <h2>네 장에 담은 학습의 모든 것.</h2>
+        <p class="lead">카드를 넘기는 것만으로 읽고, 뜻을 알고, 진도를 남깁니다.</p>
+      </div>
+
+      <div class="bento">
+        <article class="tile tile-a" data-reveal>
+          <div class="tile-flex">
+            <div class="tile-copy">
+              <p class="tile-kicker">1,000자 내장</p>
+              <h3>천 자, 사천 개의 뜻.</h3>
+              <p class="tile-p">천자문 전체 1,000자의 한자와 훈·음, 영어, 스페인어 뜻을 앱 안에 그대로 담았습니다. 인터넷 없이도 전부 열립니다.</p>
+              <div class="big-num"><b>1,000</b><span>자 · 한자·훈음·영어·스페인어 4,000개의 뜻</span></div>
+            </div>
+            <div class="mini-deck" aria-hidden="true">
+              <span class="mini">天</span>
+              <span class="mini">地</span>
+              <span class="mini">玄</span>
+              <span class="mini">黃</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="tile tile-b" data-reveal>
+          <p class="tile-kicker">5:7 포커 카드</p>
+          <h3>손에 쥐는 비율.</h3>
+          <p class="tile-p">가로 5, 세로 7. 실제 포커 카드와 같은 비율이라 화면을 꽉 채우지 않고 한 손에 들어옵니다.</p>
+          <div class="ratio-wrap">
+            <div class="ratio-box" aria-hidden="true">
+              <div class="ratio"><span class="r-h">天</span></div>
+              <span class="rl rl-w">5</span>
+              <span class="rl rl-h">7</span>
+            </div>
+            <div class="ratio-note">
+              <b>5 : 7</b>
+              <span>네 장을 겹쳐 들고<br>한 장씩 넘기는 감각</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="tile tile-c" data-reveal>
+          <p class="tile-kicker">가장자리 탭</p>
+          <h3>가장자리만 톡.</h3>
+          <p class="tile-p">위 가장자리는 저장, 아래는 되돌리기, 좌우는 넘기기. 가운데를 누르면 뒤집힙니다.</p>
+          <div class="edge-demo" aria-hidden="true">
+            <span class="ed-zone ed-top">저장</span>
+            <span class="ed-zone ed-left">‹</span>
+            <span class="ed-zone ed-right">›</span>
+            <span class="ed-zone ed-bottom">되돌리기</span>
+            <span class="ed-center"><b>天</b><em>뒤집기</em></span>
+          </div>
+        </article>
+
+        <article class="tile tile-d tile-dark" data-reveal>
+          <div class="d-copy">
+            <p class="tile-kicker">진도 · 오프라인</p>
+            <h3>멈춰도,<br>이어집니다.</h3>
+            <p class="tile-p">저장한 카드와 마지막으로 고른 언어는 기기에 남습니다. 지하철에서도, 비행기에서도 그대로 이어서.</p>
+            <span class="badge">
+              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.6 1.6v8.8L10 6z" fill="currentColor"/></svg>
+              Google Play 출시 준비 중
+            </span>
+            <p class="tile-fine">개발자 등록과 본인 인증을 마쳤고, 안드로이드 앱 출시를 준비하고 있습니다.</p>
+          </div>
+          <div class="d-visual" aria-hidden="true">
+            <div class="mock">
+              <div class="mock-row"><span>오늘 본 카드</span><span class="mock-num">37%</span></div>
+              <div class="bar"><i></i></div>
+              <div class="chips"><span class="chip">저장 24장</span><span class="chip">초기화</span><span class="chip">천자문 976장</span></div>
+              <p class="mock-note">앱 화면 예시</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TRY ================= -->
+  <section id="try" class="section try-section" data-theme="light">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">카드 체험</p>
+        <h2>직접 넘겨 보세요.</h2>
+        <p class="lead">천자문 카드 그대로, 이 페이지에서. 세 언어를 바꿔 뜻을 확인하고 가장자리를 눌러 저장해 보세요.</p>
+      </div>
+
+      <div class="try-top" data-reveal>
+        <div class="seg" role="group" aria-label="카드 언어 선택" id="tryLang">
+          <button type="button" data-try-btn="ko" aria-pressed="true">한국어</button>
+          <button type="button" data-try-btn="en" aria-pressed="false">English</button>
+          <button type="button" data-try-btn="es" aria-pressed="false">Español</button>
+        </div>
+        <div class="mode-btns" role="group" aria-label="카드 묶음 선택">
+          <button type="button" class="pill" id="modeMain" data-mode="main" aria-pressed="true">천자문</button>
+          <button type="button" class="pill" id="modeSaved" data-mode="saved" aria-pressed="false">저장</button>
+          <button type="button" class="pill pill-reset" id="resetBtn">초기화</button>
+        </div>
+      </div>
+
+      <div class="try-stage-wrap" id="stageWrap" data-lang="ko">
+        <p class="try-caption">5 : 7 · 실제 포커 카드와 같은 비율</p>
+        <div class="stage" id="stage" tabindex="0" role="group" aria-label="천자문 카드 한 장">
+          <div class="stage-scene" id="scene">
+            <div class="card2 front2" id="cardFront">
+              <span class="c-idx" id="frontIdx">001</span>
+              <span class="c-corner tl" id="frontTL" aria-hidden="true">天</span>
+              <span class="c-big" id="frontBig">天</span>
+              <span class="c-corner br" id="frontBR" aria-hidden="true">天</span>
+              <span class="c-seal" aria-hidden="true">千</span>
+            </div>
+            <div class="card2 back2">
+              <span class="c-idx" id="backIdx">001</span>
+              <span class="c-idx-h" id="backHanja" aria-hidden="true">天</span>
+              <span class="c-hun" id="backHun">하늘 천</span>
+              <span class="c-rule" aria-hidden="true"></span>
+              <span class="c-en" id="backEn">sky</span>
+              <span class="c-es" id="backEs">cielo</span>
+            </div>
+          </div>
+          <div class="zones">
+            <button type="button" class="zone z-top" id="zTop"><span class="zlabel" id="zTopLabel">저장</span></button>
+            <button type="button" class="zone z-left" id="zLeft"><span class="zlabel" id="zLeftLabel"><span aria-hidden="true">‹</span> 이전</span></button>
+            <button type="button" class="zone z-center" id="zCenter" aria-label="뒤집기"></button>
+            <button type="button" class="zone z-right" id="zRight"><span class="zlabel" id="zRightLabel">다음 <span aria-hidden="true">›</span></span></button>
+            <button type="button" class="zone z-bottom" id="zBottom"><span class="zlabel" id="zBottomLabel">되돌리기</span></button>
+          </div>
+        </div>
+
+        <div class="try-controls">
+          <button class="round" id="prevBtn" type="button" aria-label="이전 카드">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="try-mid">
+            <span class="try-label" id="tryLabel">천자문 · 001</span>
+            <span class="try-count" id="tryCount">천자문 1,000장 · 저장 0장</span>
+          </div>
+          <button class="round" id="nextBtn" type="button" aria-label="다음 카드">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+
+        <div class="try-bar" aria-hidden="true"><i id="tryBarFill"></i></div>
+        <p class="try-status" id="tryStatus" role="status"></p>
+        <p class="try-hint">
+          <span class="hint-desk">카드를 눌러 뒤집고, 위·아래 가장자리로 저장·되돌리기, 좌우 가장자리나 <kbd>←</kbd> <kbd>→</kbd> 로 넘깁니다</span>
+          <span class="hint-mob">가운데를 탭해 뒤집고, 위·아래 가장자리로 저장·되돌리기, 좌우로 밀어 넘깁니다</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GUIDE ================= -->
+  <section id="guide" class="section guide-section" data-theme="light">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">사용설명서</p>
+        <h2>세 언어로 읽는 사용법.</h2>
+        <p class="lead">앱의 사용설명서도 한국어·English·Español 세 가지로 들어 있습니다.</p>
+      </div>
+
+      <div class="guide-tabs" role="tablist" aria-label="사용설명서 언어">
+        <button type="button" class="g-tab" role="tab" id="tab-ko" aria-selected="true" aria-controls="panel-ko" data-guide="ko">한국어</button>
+        <button type="button" class="g-tab" role="tab" id="tab-en" aria-selected="false" aria-controls="panel-en" data-guide="en">English</button>
+        <button type="button" class="g-tab" role="tab" id="tab-es" aria-selected="false" aria-controls="panel-es" data-guide="es">Español</button>
+      </div>
+
+      <div class="g-panels" id="guidePanels">
+        <div class="g-panel" id="panel-ko" role="tabpanel" aria-labelledby="tab-ko"></div>
+        <div class="g-panel" id="panel-en" role="tabpanel" aria-labelledby="tab-en" hidden></div>
+        <div class="g-panel" id="panel-es" role="tabpanel" aria-labelledby="tab-es" hidden></div>
+      </div>
+      <p class="g-note">이 설명서는 앱 안의 사용설명서와 같은 내용입니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= RELEASE ================= -->
+  <section id="release" class="release" data-theme="dark">
+    <div class="wrap release-in" data-reveal>
+      <p class="eyebrow eyebrow-light">출시 안내</p>
+      <h2>곧, Google Play에서.</h2>
+      <p class="release-lead">스마트 카드 천자문은 지금 안드로이드 앱 출시를 준비하고 있습니다. 스토어에 올라오면 출시 소식을 이 페이지에 더할게요.</p>
+      <ul class="steps">
+        <li><span class="ck" aria-hidden="true">✓</span>Google Play 개발자 계정 등록</li>
+        <li><span class="ck" aria-hidden="true">✓</span>개발자 본인 인증 완료</li>
+        <li><span class="ck ck-now" aria-hidden="true">···</span>앱 출시 준비 중</li>
+      </ul>
+      <a class="btn btn-ghost" href="#try">카드 체험하기</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="foot-brand">
+        <span class="foot-mark" aria-hidden="true">千</span>
+        <p><b>스마트 카드 천자문</b><br>천자문 1,000자를 5:7 포커 카드로 익히는 학습 앱.</p>
+      </div>
+      <div class="foot-col">
+        <h4>둘러보기</h4>
+        <a href="#languages">세 언어</a>
+        <a href="#features">기능</a>
+        <a href="#try">카드 체험</a>
+        <a href="#guide">사용설명서</a>
+      </div>
+      <div class="foot-col">
+        <h4>앱 정보</h4>
+        <span>1,000자 · 포커 카드 5:7</span>
+        <span>한국어 · English · Español</span>
+        <span>Android (출시 준비 중)</span>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <p>© 2026 스마트 카드 천자문. 이 페이지는 앱 소개를 위해 제작되었습니다.</p>
+      <p>Google Play와 Android는 Google LLC의 상표입니다.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- data: 1,000 characters · hun-eum · English · Español ---------- */
+  var DATA = "天|하늘 천|sky|cielo;地|땅 지|earth|tierra;玄|검을 현|dark|oscuro;黃|누를 황|yellow|amarillo;宇|집 우|house|casa;宙|집 주|universe|universo;洪|넓을 홍|vast|vasto;荒|거칠 황|wild|salvaje;日|날 일|sun|sol;月|달 월|moon|luna;盈|찰 영|full|lleno;昃|기울 측|wane|menguar;辰|별 진|star|estrella;宿|잘 숙|lodge|alojarse;列|벌일 열|line up|alinear;張|베풀 장|spread|extender;寒|찰 한|cold|frío;來|올 래|come|venir;暑|더울 서|hot|caliente;往|갈 왕|go|ir;秋|가을 추|autumn|otoño;收|거둘 수|harvest|cosecha;冬|겨울 동|winter|invierno;藏|저장할 장|store|almacenar;閏|윤달 윤|leap|bisiesto;餘|남을 여|surplus|excedente;成|이룰 성|achieve|lograr;歲|해 세|year|año;律|가락 률|rhythm|ritmo;呂|음률 려|pitch|tono;調|고를 조|adjust|ajustar;陽|볕 양|sunshine|sol radiante;雲|구름 운|cloud|nube;騰|오를 등|rise|subir;致|이를 치|bring about|provocar;雨|비 우|rain|lluvia;露|이슬 로|dew|rocío;結|맺을 결|tie|atar;爲|할 위|become|convertirse;霜|서리 상|frost|escarcha;金|쇠 금|gold|oro;生|낳을 생|produce|producir;麗|고울 려|beautiful|hermoso;水|물 수|water|agua;玉|구슬 옥|jade|jade;出|날 출|emerge|emerger;崑|산이름 곤|Kunlun|Kunlun;岡|언덕 강|hill|colina;劍|칼 검|sword|espada;號|이름 호|name|nombre;巨|클 거|huge|enorme;闕|대궐 궐|palace gate|puerta del palacio;珠|구슬 주|pearl|perla;稱|일컬을 칭|praise|elogiar;夜|밤 야|night|noche;光|빛 광|light|luz;果|과실 과|fruit|fruta;珍|보배 진|treasure|tesoro;李|오얏 리|plum|ciruelo;柰|능금나무 내|crabapple|manzano silvestre;菜|나물 채|vegetable|verdura;重|무거울 중|heavy|pesado;芥|겨자 개|mustard|mostaza;薑|생강 강|ginger|jengibre;海|바다 해|sea|mar;鹹|짤 함|salty|salado;河|물 하|river|río;淡|묽을 담|fresh|fresco;鱗|비늘 린|scale|escama;潛|잠길 잠|submerge|sumergir;羽|깃 우|feather|pluma;翔|높이 날 상|soar|elevarse;龍|용 용|dragon|dragón;師|스승 사|teacher|maestro;火|불 화|fire|fuego;帝|임금 제|emperor|emperador;鳥|새 조|bird|pájaro;官|벼슬 관|official|funcionario;人|사람 인|person|persona;皇|임금 황|sovereign|soberano;始|처음 시|begin|comenzar;制|지을 제|create|crear;文|글월 문|writing|escritura;字|글자 자|character|carácter;乃|이에 내|then|entonces;服|옷 복|clothe|vestir;衣|옷 의|clothes|ropa;裳|치마 상|skirt|falda;推|밀 추|push|empujar;位|자리 위|position|puesto;讓|사양할 양|yield|ceder;國|나라 국|nation|nación;有|있을 유|have|tener;虞|헤아릴 우|Yu|Yu;陶|질그릇 도|pottery|cerámica;唐|당나라 당|Tang|Tang;弔|슬퍼할 조|console|consolar;民|백성 민|people|pueblo;伐|칠 벌|attack|atacar;罪|허물 죄|sin|pecado;周|두루 주|Zhou|Zhou;發|쏠 발|emit|emitir;殷|성할 은|prosperous|próspero;湯|끓을 탕|hot water|agua caliente;坐|앉을 좌|sit|sentarse;朝|조정 조|court|corte;問|물을 문|ask|preguntar;道|길 도|way|camino;垂|드리울 수|hang|colgar;拱|두 손 맞잡을 공|fold hands|juntar las manos;平|평평할 평|flat|llano;章|글월 장|chapter|capítulo;愛|사랑 애|love|amor;育|기를 육|raise|levantar;黎|검을 려|black-haired|de pelo negro;首|머리 수|head|cabeza;臣|신하 신|subject|súbdito;伏|엎드릴 복|prostrate|postrado;戎|오랑캐 융|barbarian|bárbaro;羌|오랑캐 강|Qiang|Qiang;遐|멀 하|distant|distante;邇|가까울 이|near|cerca;壹|한 일|one|uno;體|몸 체|body|cuerpo;率|거느릴 솔|lead|guiar;賓|손 빈|guest|invitado;歸|돌아갈 귀|return|regresar;王|임금 왕|king|rey;鳴|울 명|cry|llorar;鳳|봉황새 봉|phoenix|fénix;在|있을 재|exist|existir;樹|나무 수|tree|árbol;白|흰 백|white|blanco;駒|망아지 구|colt|potro;食|먹을 식|eat|comer;場|마당 장|field|campo;化|될 화|transform|transformar;被|입을 피|cover|cubrir;草|풀 초|grass|hierba;木|나무 목|wood|madera;賴|힘입을 뢰|rely|confiar;及|미칠 급|reach|alcanzar;萬|일만 만|ten thousand|diez mil;方|모 방|direction|dirección;蓋|덮을 개|cover|cubrir;此|이 차|this|esto;身|몸 신|body|cuerpo;髮|터럭 발|hair|cabello;四|넉 사|four|cuatro;大|큰 대|big|grande;五|다섯 오|five|cinco;常|항상 상|constant|constante;恭|공손할 공|respectful|respetuoso;惟|오직 유|only|solo;鞠|기를 국|nurture|criar;養|기를 양|nourish|nutrir;豈|어찌 기|how|cómo;敢|감히 감|dare|atreverse;毁|헐 훼|destroy|destruir;傷|상할 상|hurt|herir;女|계집 녀|woman|mujer;慕|사모할 모|admire|admirar;貞|곧을 정|chaste|casto;烈|매울 렬|fierce|feroz;男|사내 남|man|hombre;效|본받을 효|imitate|imitar;才|재주 재|talent|talento;良|어질 량|good|bueno;知|알 지|know|saber;過|지날 과|fault|falta;必|반드시 필|surely|seguramente;改|고칠 개|correct|correcto;得|얻을 득|obtain|obtener;能|능할 능|able|capaz;莫|말 막|never|nunca;忘|잊을 망|forget|olvidar;罔|없을 망|not|no;談|말씀 담|talk|conversar;彼|저 피|that|aquello;短|짧을 단|short|corto;靡|아닐 미|not|no;恃|믿을 시|rely on|depender de;己|자기 기|self|sí mismo;長|길 장|long|largo;信|믿을 신|trust|confianza;使|하여금 사|make|hacer;可|옳을 가|permissible|permisible;覆|뒤집힐 복|overturn|volcar;器|그릇 기|vessel|vasija;欲|하고자 할 욕|desire|desear;難|어려울 난|difficult|difícil;量|헤아릴 량|measure|medir;墨|먹 묵|ink|tinta;悲|슬플 비|sad|triste;絲|실 사|thread|hilo;染|물들일 염|dye|teñir;詩|시 시|poem|poema;讚|기릴 찬|praise|elogiar;羔|새끼양 고|lamb|cordero;羊|양 양|sheep|oveja;景|볕 경|scenery|paisaje;行|다닐 행|walk|caminar;維|바 유|only|solo;賢|어질 현|wise|sabio;克|이길 극|overcome|vencer;念|생각 념|think|pensar;作|지을 작|make|hacer;聖|성인 성|sage|sabio;德|덕 덕|virtue|virtud;建|세울 건|build|construir;名|이름 명|name|nombre;立|설 립|stand|estar de pie;形|모양 형|shape|forma;端|바를 단|upright|erguido;表|겉 표|outside|fuera;正|바를 정|correct|correcto;空|빌 공|empty|vacío;谷|골짜기 곡|valley|valle;傳|전할 전|transmit|transmitir;聲|소리 성|sound|sonido;虛|빌 허|hollow|hueco;堂|집 당|hall|sala;習|익힐 습|practice|practicar;聽|들을 청|listen|escuchar;禍|재앙 화|disaster|desastre;因|인할 인|cause|causa;惡|악할 악|evil|maldad;積|쌓을 적|accumulate|acumular;福|복 복|blessing|bendición;緣|인연 연|fate|destino;善|착할 선|good|bueno;慶|경사 경|celebration|celebración;尺|자 척|foot|pie;璧|구슬 벽|jade disc|disco de jade;非|아닐 비|not|no;寶|보배 보|treasure|tesoro;寸|마디 촌|inch|pulgada;陰|그늘 음|shade|sombra;是|옳을 시|right|derecha;競|다툴 경|compete|competir;資|자료 자|resource|recurso;父|아비 부|father|padre;事|섬길 사|serve|servir;君|임금 군|lord|señor;曰|가로 왈|say|decir;嚴|엄할 엄|stern|severo;與|줄 여|give|dar;敬|공경할 경|respect|respeto;孝|효도 효|filial piety|piedad filial;當|마땅할 당|ought|deber;竭|다할 갈|exhaust|agotar;力|힘 력|strength|fuerza;忠|충성 충|loyalty|lealtad;則|곧 즉|then|entonces;盡|다할 진|use up|agotar;命|목숨 명|life|vida;臨|임할 림|approach|acercarse;深|깊을 심|deep|profundo;履|밟을 리|tread|pisar;薄|얇을 박|thin|delgado;夙|일찍 숙|early|temprano;興|흥할 흥|rise|subir;溫|따뜻할 온|warm|cálido;凊|서늘할 정|cool|fresco;似|같을 사|resemble|parecerse;蘭|난초 란|orchid|orquídea;斯|이 사|this|esto;馨|향기 형|fragrant|fragante;如|같을 여|like|como;松|소나무 송|pine|pino;之|갈 지|of|de;盛|성할 성|flourish|florecer;川|내 천|stream|corriente;流|흐를 류|flow|fluir;不|아닐 불|not|no;息|쉴 식|rest|descansar;淵|못 연|pool|charca;澄|맑을 징|clear|claro;取|취할 취|take|tomar;映|비칠 영|reflect|reflejar;容|얼굴 용|appearance|apariencia;止|그칠 지|stop|detener;若|같을 약|as if|como si;思|생각 사|think|pensar;言|말씀 언|speech|discurso;辭|말씀 사|words|palabras;安|편안할 안|calm|calma;定|정할 정|settle|establecerse;篤|도타울 독|sincere|sincero;初|처음 초|beginning|comienzo;誠|정성 성|sincerity|sinceridad;美|아름다울 미|beautiful|hermoso;愼|삼갈 신|careful|cuidadoso;終|끝날 종|end|fin;宜|마땅 의|proper|apropiado;令|좋을 령|good|bueno;榮|영화 영|glory|gloria;業|업 업|work|trabajo;所|바 소|place|lugar;基|터 기|foundation|cimiento;籍|서적 적|record|registro;甚|심할 심|very|muy;無|없을 무|none|ninguno;竟|다할 경|end|fin;學|배울 학|learn|aprender;優|넉넉할 우|excel|sobresalir;登|오를 등|ascend|ascender;仕|벼슬 사|hold office|ocupar un cargo;攝|잡을 섭|take charge|encargarse;職|벼슬 직|duty|deber;從|좇을 종|follow|seguir;政|정사 정|politics|política;存|있을 존|remain|permanecer;以|써 이|with|con;甘|달 감|sweet|dulce;棠|해당화 당|pear tree|peral;去|갈 거|leave|partir;而|어조사 이|and|y;益|더할 익|increase|aumentar;詠|읊을 영|chant|cantar;樂|풍류 악|music|música;殊|다를 수|differ|diferir;貴|귀할 귀|noble|noble;賤|천할 천|humble|humilde;禮|예도 례|etiquette|etiqueta;別|다를 별|distinguish|distinguir;尊|높을 존|honored|honrado;卑|낮을 비|lowly|humilde;上|위 상|above|encima;和|화할 화|harmony|armonía;下|아래 하|below|debajo;睦|화목할 목|amity|amistad;夫|지아비 부|husband|esposo;唱|부를 창|sing|cantar;婦|아내 부|wife|esposa;隨|따를 수|follow|seguir;外|밖 외|outside|fuera;受|받을 수|receive|recibir;傅|스승 부|tutor|tutor;訓|가르칠 훈|teach|enseñar;入|들 입|enter|entrar;奉|받들 봉|serve|servir;母|어미 모|mother|madre;儀|거동 의|manner|modales;諸|모두 제|all|todo;姑|시어미 고|aunt|tía;伯|맏 백|eldest|primogénito;叔|아재비 숙|uncle|tío;猶|같을 유|like|como;子|아들 자|child|niño;比|견줄 비|compare|comparar;兒|아이 아|child|niño;孔|구멍 공|very|muy;懷|품을 회|cherish|apreciar;兄|맏 형|elder brother|hermano mayor;弟|아우 제|younger brother|hermano menor;同|한가지 동|same|mismo;氣|기운 기|spirit|espíritu;連|이어질 연|connect|conectar;枝|가지 지|branch|rama;交|사귈 교|associate|asociarse;友|벗 우|friend|amigo;投|던질 투|throw|lanzar;分|나눌 분|share|compartir;切|끊을 절|cut|cortar;磨|갈 마|grind|moler;箴|경계 잠|admonish|amonestar;規|법 규|rule|regla;仁|어질 인|benevolence|benevolencia;慈|사랑할 자|kindness|bondad;隱|숨을 은|hide|esconder;惻|슬플 측|compassion|compasión;造|지을 조|make|hacer;次|버금 차|next|siguiente;弗|아닐 불|not|no;離|떠날 리|leave|partir;節|마디 절|integrity|integridad;義|옳을 의|righteousness|rectitud;廉|청렴 렴|honesty|honestidad;退|물러갈 퇴|retreat|retirarse;顚|엎드릴 전|fall|caer;沛|자빠질 패|stumble|tropezar;匪|아닐 비|not|no;虧|이지러질 휴|lack|carecer;性|성품 성|nature|naturaleza;靜|고요할 정|quiet|tranquilo;情|뜻 정|feeling|sentimiento;逸|편안할 일|ease|comodidad;心|마음 심|heart|corazón;動|움직일 동|move|mover;神|귀신 신|spirit|espíritu;疲|피곤할 피|tired|cansado;守|지킬 수|guard|guardar;眞|참 진|true|verdadero;志|뜻 지|will|voluntad;滿|찰 만|full|lleno;逐|쫓을 축|chase|perseguir;物|만물 물|thing|cosa;意|뜻 의|intent|intención;移|옮길 이|shift|cambiar;堅|굳을 견|firm|firme;持|가질 지|hold|sostener;雅|우아할 아|elegant|elegante;操|잡을 조|conduct|conducta;好|좋을 호|like|como;爵|벼슬 작|rank|rango;自|스스로 자|self|sí mismo;縻|얽을 미|bind|atar;都|도읍 도|capital|capital;邑|고을 읍|town|pueblo;華|빛날 화|splendid|espléndido;夏|여름 하|summer|verano;東|동녘 동|east|este;西|서녘 서|west|oeste;二|두 이|two|dos;京|서울 경|capital|capital;背|등 배|back|espalda;邙|산이름 망|Mang|Mang;面|얼굴 면|face|rostro;洛|강이름 락|Luo|Luo;浮|뜰 부|float|flotar;渭|강이름 위|Wei|Wei;據|의거할 거|rely on|depender de;涇|통할 경|Jing|Jing;宮|집 궁|palace|palacio;殿|큰집 전|hall|sala;盤|밑받침 반|coil|enrollar;鬱|무성할 울|dense|denso;樓|다락 루|tower|torre;觀|볼 관|view|vista;飛|날 비|fly|volar;驚|놀랄 경|startle|sobresaltar;圖|그림 도|picture|imagen;寫|베낄 사|draw|dibujar;禽|날짐승 금|bird|pájaro;獸|짐승 수|beast|bestia;畵|그림 화|painting|pintura;彩|채색 채|color|color;仙|신선 선|immortal|inmortal;靈|신령 령|spirit|espíritu;丙|남녘 병|third|tercero;舍|집 사|house|casa;傍|곁 방|beside|junto a;啓|열 계|open|abrir;甲|갑옷 갑|first|primero;帳|휘장 장|curtain|cortina;對|대할 대|face|rostro;楹|기둥 영|pillar|pilar;肆|베풀 사|set out|emprender;筵|자리 연|mat|estera;設|베풀 설|arrange|disponer;席|자리 석|seat|asiento;鼓|두드릴 고|drum|tambor;瑟|비파 슬|zither|cítara;吹|불 취|blow|soplar;笙|생황 생|reed organ|órgano de caña;陞|오를 승|ascend|ascender;階|섬돌 계|steps|escalones;納|바칠 납|offer|ofrecer;陛|섬돌 폐|palace steps|escalinata del palacio;弁|고깔 변|cap|gorro;轉|구를 전|turn|girar;疑|의심할 의|doubt|dudar;星|별 성|star|estrella;右|오른쪽 우|right|derecha;通|통할 통|pass through|atravesar;廣|넓을 광|wide|ancho;內|안 내|inside|dentro;左|왼 좌|left|izquierda;達|통달할 달|reach|alcanzar;承|이을 승|receive|recibir;明|밝을 명|bright|brillante;旣|이미 기|already|ya;集|모을 집|gather|reunir;墳|무덤 분|ancient text|texto antiguo;典|법 전|canon|canon;亦|또 역|also|también;聚|모을 취|gather|reunir;群|무리 군|group|grupo;英|꽃부리 영|hero|héroe;杜|막을 두|Du|Du;藁|볏짚 고|draft|borrador;鍾|쇠북 종|bell|campana;隸|붙을 례|clerical script|escritura oficial;漆|옻칠할 칠|lacquer|laca;書|쓸 서|write|escribir;壁|벽 벽|wall|muro;經|경서 경|classic|clásico;府|마을 부|office|oficina;羅|벌릴 라|spread|extender;將|장수 장|general|general;相|서로 상|minister|ministro;路|길 로|road|camino;夾|낄 협|flank|flanco;槐|홰나무 괴|pagoda tree|árbol de la pagoda;卿|벼슬 경|minister|ministro;戶|지게 호|household|hogar;封|봉할 봉|enfeoff|investir con feudo;八|여덟 팔|eight|ocho;縣|고을 현|county|condado;家|집 가|family|familia;給|줄 급|supply|suministrar;千|일천 천|thousand|mil;兵|군사 병|soldier|soldado;高|높을 고|tall|alto;冠|갓 관|cap|gorro;陪|더할 배|accompany|acompañar;輦|손수레 련|imperial cart|carro imperial;驅|몰 구|drive|conducir;轂|바퀴 곡|wheel hub|cubo de rueda;振|떨칠 진|shake|sacudir;纓|갓끈 영|cap strap|cinta del gorro;世|세상 세|generation|generación;祿|녹봉 록|stipend|estipendio;侈|사치할 치|extravagant|extravagante;富|부귀 부|wealthy|rico;車|수레 거|cart|carro;駕|가마 가|carriage|carruaje;肥|살찔 비|fat|gordo;輕|가벼울 경|light|luz;策|꾀 책|plan|plan;功|공로 공|merit|mérito;茂|무성할 무|lush|exuberante;實|열매 실|fruit|fruta;勒|굴레 륵|engrave|grabar;碑|비석 비|stele|estela;刻|새길 각|carve|tallar;銘|새길 명|inscribe|inscribir;磻|강이름 반|Pan|Pan;溪|시내 계|brook|arroyo;伊|저 이|Yi|Yi;尹|다스릴 윤|Yin|Yin;佐|도울 좌|assist|asistir;時|때 시|time|tiempo;阿|언덕 아|hill|colina;衡|저울대 형|balance|balanza;奄|가릴 엄|suddenly|de repente;宅|집 택|dwelling|vivienda;曲|굽을 곡|bend|doblar;阜|언덕 부|mound|montículo;微|작을 미|tiny|diminuto;旦|아침 단|dawn|amanecer;孰|누구 숙|who|quién;營|경영할 영|manage|administrar;桓|굳셀 환|mighty|poderoso;公|공변될 공|duke|duque;匡|바를 광|rectify|rectificar;合|모을 합|unite|unir;濟|구제할 제|aid|ayudar;弱|약할 약|weak|débil;扶|도울 부|support|apoyar;傾|기울 경|collapse|derrumbarse;綺|비단 기|silk|seda;回|돌아올 회|return|regresar;漢|한수 한|Han|Han;惠|은혜 혜|favor|favor;說|말씀 열|Yue|Yue;感|느낄 감|feel|sentir;武|굳셀 무|martial|marcial;丁|고무래 정|Ding|Ding;俊|준걸 준|talented|talentoso;乂|어질 예|govern|gobernar;密|빽빽할 밀|dense|denso;勿|말 물|do not|no hacer;多|많을 다|many|muchos;士|선비 사|scholar|erudito;寔|참으로 식|indeed|en verdad;寧|편안할 녕|peace|paz;晉|나라 진|Jin|Jin;楚|나라 초|Chu|Chu;更|다시 갱|again|otra vez;霸|으뜸 패|hegemon|hegemón;趙|나라 조|Zhao|Zhao;魏|나라 위|Wei|Wei;困|괴로울 곤|hardship|penuria;橫|가로 횡|horizontal|horizontal;假|거짓 가|borrow|tomar prestado;途|길 도|road|camino;滅|멸할 멸|destroy|destruir;虢|나라 괵|Guo|Guo;踐|밟을 천|tread|pisar;土|흙 토|soil|suelo;會|모일 회|meet|encontrar;盟|맹세할 맹|oath|juramento;何|어찌 하|how|cómo;遵|좇을 준|follow|seguir;約|약속할 약|promise|promesa;法|법 법|law|ley;韓|나라 한|Han|Han;弊|낡을 폐|worn out|gastado;煩|번거로울 번|vexing|molesto;刑|형벌 형|punishment|castigo;起|일어날 기|rise|subir;翦|자를 전|Jian|Jian;頗|자못 파|Po|Po;牧|칠 목|Mu|Mu;用|쓸 용|use|usar;軍|군사 군|army|ejército;最|가장 최|most|más;精|자세할 정|refined|refinado;宣|베풀 선|proclaim|proclamar;威|위엄 위|might|poder;沙|모래 사|sand|arena;漠|아득할 막|desert|desierto;馳|달릴 치|gallop|galopar;譽|기릴 예|fame|fama;丹|붉을 단|red|rojo;靑|푸를 청|blue|azul;九|아홉 구|nine|nueve;州|고을 주|province|provincia;禹|하우씨 우|Yu|Yu;跡|자취 적|trace|huella;百|일백 백|hundred|cien;郡|고을 군|district|distrito;秦|나라 진|Qin|Qin;幷|아우를 병|merge|fusionar;嶽|산마루 악|peak|cumbre;宗|마루 종|ancestor|antepasado;恒|항상 항|Heng|Heng;岱|뫼 대|Tai|Tai;禪|봉선 선|sacrifice|sacrificio;主|임금 주|lord|señor;云|이를 운|say|decir;亭|정자 정|pavilion|pabellón;雁|기러기 안|wild goose|ganso salvaje;門|문 문|gate|puerta;紫|자주빛 자|purple|púrpura;塞|변방 새|frontier|frontera;鷄|닭 계|chicken|gallina;田|밭 전|field|campo;赤|붉을 적|red|rojo;城|성 성|city wall|muralla;昆|맏 곤|Kun|Kun;池|못 지|pond|estanque;碣|비석 갈|stone tablet|lápida;石|돌 석|stone|piedra;鉅|클 거|great|grandioso;野|들 야|wilds|yermos;洞|골짜기 동|cave|cueva;庭|마당 정|courtyard|patio;曠|밝을 광|vast|vasto;遠|멀 원|far|lejos;綿|이어질 면|continuous|continuo;邈|멀 막|remote|remoto;巖|바위 암|cliff|acantilado;峀|산굴 수|cave|cueva;杳|아득할 묘|dim|tenue;冥|어두울 명|dark|oscuro;治|다스릴 치|govern|gobernar;本|근본 본|root|raíz;於|어조사 어|at|en;農|농사 농|farming|agricultura;務|힘쓸 무|strive|esforzarse;茲|이에 자|this|esto;稼|심을 가|sow|sembrar;穡|거둘 색|reap|cosechar;俶|비로소 숙|begin|comenzar;載|실을 재|load|carga;南|남녘 남|south|sur;畝|이랑 무|field ridge|lindero;我|나 아|I|I;藝|재주 예|skill|destreza;黍|기장 서|millet|mijo;稷|피 직|sorghum|sorgo;稅|징수할 세|tax|impuesto;熟|익을 숙|ripe|maduro;貢|바칠 공|tribute|tributo;新|새 신|new|nuevo;勸|권할 권|encourage|animar;賞|상줄 상|reward|recompensa;黜|물리칠 출|dismiss|destituir;陟|오를 척|promote|promover;孟|맏 맹|Meng|Meng;軻|수레 가|Ke|Ke;敦|도타울 돈|sincere|sincero;素|흴 소|plain|sencillo;史|역사 사|history|historia;魚|물고기 어|fish|pez;秉|잡을 병|hold|sostener;直|곧을 직|straight|recto;庶|여러 서|many|muchos;幾|몇 기|nearly|casi;中|가운데 중|middle|medio;庸|쓸 용|mean|significar;勞|힘쓸 로|toil|esfuerzo;謙|겸손할 겸|modest|modesto;謹|삼갈 근|cautious|cauto;勅|경계할 칙|admonish|amonestar;聆|들을 령|hear|oír;音|소리 음|sound|sonido;察|살필 찰|examine|examinar;理|다스릴 리|reason|razón;鑑|거울 감|mirror|espejo;貌|모양 모|appearance|apariencia;辨|분별할 변|distinguish|distinguir;色|빛 색|color|color;貽|끼칠 이|bequeath|legar;厥|그 궐|his|su;嘉|아름다울 가|fine|fino;猷|꾀할 유|plan|plan;勉|힘쓸 면|strive|esforzarse;其|그 기|its|su;祗|공경할 지|revere|venerar;植|심을 식|plant|plantar;省|살필 성|examine|examinar;躬|몸 궁|oneself|uno mismo;譏|나무랄 기|ridicule|burlarse;誡|경계할 계|warn|advertir;寵|고일 총|favor|favor;增|더할 증|increase|aumentar;抗|막을 항|resist|resistir;極|다할 극|extreme|extremo;殆|위태할 태|danger|peligro;辱|욕될 욕|disgrace|deshonra;近|가까울 근|near|cerca;恥|부끄러울 치|shame|vergüenza;林|수풀 림|forest|bosque;皐|언덕 고|marsh|pantano;幸|다행 행|fortunate|afortunado;卽|곧 즉|immediately|de inmediato;兩|두 량|two|dos;疏|트일 소|sparse|escaso;見|볼 견|see|ver;機|틀 기|chance|oportunidad;解|풀 해|untie|desatar;組|짤 조|ribbon|cinta;誰|누구 수|who|quién;逼|핍박할 핍|press|presionar;索|찾을 색|seek|procurar;居|살 거|dwell|habitar;閑|한가할 한|leisure|ocio;處|곳 처|place|lugar;沈|잠길 침|sink|hundirse;默|묵묵할 묵|silent|silencioso;寂|고요할 적|still|aún;寥|고요 요|lonely|solitario;求|구할 구|seek|procurar;古|옛 고|ancient|antiguo;尋|찾을 심|search|buscar;論|의논할 론|discuss|discutir;散|흩어질 산|scatter|dispersar;慮|생각할 려|ponder|reflexionar;逍|거닐 소|stroll|pasear;遙|멀 요|wander|vagar;欣|기쁠 흔|delight|deleite;奏|아뢸 주|present|presentar;累|묶을 루|burden|carga;遣|보낼 견|dispel|disipar;慼|슬플 척|grief|pena;謝|사례할 사|thank|agradecer;歡|기뻐할 환|joy|alegría;招|부를 초|beckon|llamar;渠|도랑 거|canal|canal;荷|연꽃 하|lotus|loto;的|과녁 적|bright|brillante;歷|지낼 력|pass through|atravesar;園|동산 원|garden|jardín;莽|풀 망|weeds|maleza;抽|뺄 추|sprout|brotar;條|가지 조|twig|ramita;枇|비파나무 비|loquat|níspero;杷|비파나무 파|loquat|níspero;晩|늦을 만|late|tarde;翠|푸를 취|emerald|esmeralda;梧|오동나무 오|paulownia|paulonia;桐|오동나무 동|paulownia|paulonia;早|일찍 조|early|temprano;凋|시들 조|wither|marchitarse;陳|베풀 진|old|viejo;根|뿌리 근|root|raíz;委|맡길 위|wither|marchitarse;翳|가릴 예|shade|sombra;落|떨어질 락|fall|caer;葉|잎사귀 엽|leaf|hoja;飄|회오리바람 표|flutter|ondear;颻|질풍 요|flutter|ondear;游|헤엄칠 유|swim|nadar;鵾|새 곤|crane|grulla;獨|홀로 독|alone|solo;運|돌 운|move|mover;凌|깔볼 릉|soar|elevarse;摩|갈 마|brush|pincel;絳|진홍색 강|crimson|carmesí;霄|하늘 소|sky|cielo;耽|즐길 탐|indulge|complacer;讀|읽을 독|read|leer;翫|가지고 놀 완|enjoy|disfrutar;市|시장 시|market|mercado;寓|머무를 우|lodge|alojarse;目|눈 목|eye|ojo;囊|주머니 낭|bag|bolsa;箱|상자 상|chest|pecho;易|바꿀 역|easy|fácil;輶|가벼울 유|light|luz;攸|바 유|that which|lo que;畏|두려워할 외|fear|miedo;屬|엮을 속|belong|pertenecer;耳|귀 이|ear|oreja;垣|담 원|wall|muro;牆|담 장|wall|muro;具|갖출 구|prepare|preparar;膳|반찬 선|meal|comida;飡|저녁밥 손|supper|cena;飯|밥 반|rice|arroz;適|맞을 적|suit|convenir;口|입 구|mouth|boca;充|채울 충|fill|llenar;腸|창자 장|gut|intestino;飽|배부를 포|full|lleno;飫|물릴 어|sated|saciado;烹|삶을 팽|boil|hervir;宰|재상 재|butcher|carnicero;飢|굶주릴 기|hungry|hambriento;厭|족할 염|satiated|satisfecho;糟|지게미 조|dregs|posos;糠|겨 강|chaff|paja;親|친할 친|kin|parientes;戚|겨레 척|relative|pariente;故|옛 고|old|viejo;舊|옛 구|former|anterior;老|늙을 로|old|viejo;少|적을 소|young|joven;異|다를 이|different|diferente;糧|양식 량|provisions|provisiones;妾|첩 첩|concubine|concubina;御|모실 어|attend|atender;績|길쌈 적|spin|hilar;紡|길쌈 방|weave|tejer;侍|모실 시|attend|atender;巾|수건 건|towel|toalla;帷|휘장 유|curtain|cortina;房|방 방|room|habitación;紈|흰비단 환|white silk|seda blanca;扇|부채 선|fan|abanico;圓|둥글 원|round|redondo;潔|깨끗할 결|clean|limpio;銀|은 은|silver|plata;燭|촛불 촉|candle|vela;煒|빛날 위|bright|brillante;煌|빛날 황|brilliant|resplandeciente;晝|낮 주|day|día;眠|잘 면|sleep|dormir;夕|저녁 석|evening|tarde;寐|잘 매|sleep|dormir;藍|쪽 람|indigo|índigo;筍|죽순 순|bamboo shoot|brote de bambú;象|코끼리 상|elephant|elefante;牀|평상 상|bed|cama;絃|줄 현|string|cuerda;歌|노래 가|song|canción;酒|술 주|wine|vino;讌|잔치 연|banquet|banquete;接|사귈 접|receive|recibir;杯|잔 배|cup|copa;擧|들 거|raise|levantar;觴|잔 상|goblet|cáliz;矯|바로잡을 교|straighten|enderezar;手|손 수|hand|mano;頓|조아릴 돈|bow|inclinarse;足|발 족|foot|pie;悅|기쁠 열|pleased|complacido;豫|미리 예|content|contento;且|또 차|moreover|además;康|편안할 강|healthy|sano;嫡|정실 적|heir|heredero;後|뒤 후|after|después;嗣|이을 사|succeed|suceder;續|이을 속|continue|continuar;祭|제사 제|sacrifice|sacrificio;祀|제사 사|worship|adorar;蒸|찔 증|winter offering|ofrenda de invierno;嘗|맛볼 상|autumn offering|ofrenda de otoño;稽|조아릴 계|kowtow|postrarse;顙|이마 상|forehead|frente;再|거듭 재|again|otra vez;拜|절 배|bow|inclinarse;悚|두려워할 송|fearful|temeroso;懼|두려워할 구|afraid|asustado;恐|두려울 공|dread|temor;惶|두려워할 황|alarmed|alarmado;牋|편지 전|letter|carta;牒|편지 첩|note|nota;簡|대쪽 간|slip|resbalar;要|구할 요|need|necesitar;顧|돌아볼 고|look back|mirar atrás;答|대답할 답|answer|responder;審|살필 심|examine|examinar;詳|자세할 상|detailed|detallado;骸|뼈 해|bones|huesos;垢|때 구|dirt|tierra;想|생각할 상|imagine|imaginar;浴|목욕할 욕|bathe|bañarse;執|잡을 집|hold|sostener;熱|더울 열|heat|calor;願|원할 원|wish|deseo;凉|서늘할 량|cool|fresco;驢|나귀 려|donkey|burro;騾|노새 라|mule|mula;犢|송아지 독|calf|ternero;特|수컷 특|bull|toro;駭|놀랄 해|startle|sobresaltar;躍|뛸 약|leap|bisiesto;超|넘을 초|surpass|superar;驤|달릴 양|gallop|galopar;誅|벨 주|execute|ejecutar;斬|벨 참|behead|decapitar;賊|도적 적|thief|ladrón;盜|훔칠 도|robber|ladrón;捕|잡을 포|catch|atrapar;獲|얻을 획|capture|capturar;叛|배반할 반|rebel|rebelde;亡|망할 망|flee|huir;布|베 포|cloth|tela;射|쏠 사|shoot|disparar;遼|멀 료|Liao|Liao;丸|알 환|pellet|bolita;嵇|산이름 혜|Ji|Ji;琴|거문고 금|zither|cítara;阮|악기 완|Ruan|Ruan;嘯|휘파람 소|whistle|silbar;恬|편안할 념|calm|calma;筆|붓 필|brush|pincel;倫|인륜 륜|ethics|ética;紙|종이 지|paper|papel;鈞|고를 균|Jun|Jun;巧|공교할 교|skillful|hábil;任|맡길 임|Ren|Ren;釣|낚시 조|fish|pez;釋|풀 석|release|liberar;紛|어지러울 분|tangle|enredar;利|이로울 리|benefit|beneficio;俗|풍속 속|custom|costumbre;竝|아우를 병|together|juntos;皆|다 개|all|todo;佳|아름다울 가|fine|fino;妙|묘할 묘|wondrous|maravilloso;毛|털 모|Mao|Mao;施|베풀 시|Shi|Shi;淑|맑을 숙|virtuous|virtuoso;姿|모양 자|posture|postura;工|장인 공|craft|oficio;顰|찡그릴 빈|frown|fruncir el ceño;姸|고울 연|lovely|encantador;笑|웃을 소|smile|sonreír;年|해 년|year|año;矢|화살 시|arrow|flecha;每|매양 매|each|cada;催|재촉할 최|urge|instar;曦|햇빛 희|sunlight|luz solar;暉|빛날 휘|radiance|resplandor;朗|밝을 랑|bright|brillante;曜|빛날 요|shine|brillar;璇|구슬 선|jade|jade;璣|구슬 기|pearl|perla;懸|매달 현|hang|colgar;斡|빙빙돌 알|revolve|girar;晦|그믐 회|dark moon|luna nueva;魄|넋 백|soul|alma;環|고리 환|ring|anillo;照|비칠 조|illuminate|iluminar;指|손가락 지|finger|dedo;薪|섶나무 신|firewood|leña;修|닦을 수|cultivate|cultivar;祐|도울 우|bless|bendecir;永|길 영|forever|siempre;綏|편안할 수|soothe|calmar;吉|길할 길|auspicious|auspicioso;劭|아름다울 소|exhort|exhortar;矩|모날 구|square|cuadrado;步|걸음 보|step|paso;引|끌 인|lead|guiar;領|옷깃 령|collar|cuello;俯|구부릴 부|bend down|agacharse;仰|우러를 앙|look up|mirar arriba;廊|복도 랑|corridor|corredor;廟|사당 묘|temple|templo;束|묶을 속|bind|atar;帶|띠 대|belt|cinturón;矜|자랑 긍|proud|orgulloso;莊|엄숙할 장|solemn|solemne;徘|노닐 배|pace|paso;徊|노닐 회|linger|demorarse;瞻|볼 첨|gaze|mirar fijamente;眺|바라볼 조|look afar|mirar a lo lejos;孤|외로울 고|lonely|solitario;陋|좁을 루|humble|humilde;寡|적을 과|few|pocos;聞|들을 문|hear|oír;愚|어리석을 우|foolish|necio;蒙|어릴 몽|ignorant|ignorante;等|등급 등|equal|igual;誚|꾸짖을 초|rebuke|reprender;謂|이를 위|say|decir;語|말씀 어|speak|hablar;助|도울 조|help|ayuda;者|놈 자|person|persona;焉|어찌 언|final particle|partícula final;哉|어조사 재|final particle|partícula final;乎|어조사 호|final particle|partícula final;也|어조사 야|final particle|partícula final";
+  var CARDS = DATA.split(";").map(function (row) {
+    var p = row.split("|");
+    return { h: p[0], k: p[1], e: p[2], s: p[3] };
+  });
+
+  var $ = function (id) { return document.getElementById(id); };
+  function pad3(n) { return ("00" + n).slice(-3); }
+  function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+  /* ---------- hero deck ---------- */
+  var heroDeck = $("heroDeck");
+  heroDeck.innerHTML = CARDS.slice(0, 4).map(function (c, i) {
+    return '<button class="flip" type="button" aria-pressed="false" aria-label="' + esc(c.h + " " + c.k) + ' 카드, 눌러서 영어·스페인어 뜻 보기">' +
+      '<span class="flip-inner">' +
+        '<span class="face front"><span class="idx">' + pad3(i + 1) + "</span>" +
+          '<span class="hanja" aria-hidden="true">' + esc(c.h) + "</span>" +
+          '<span class="hun">' + esc(c.k) + "</span></span>" +
+        '<span class="face back"><span class="hanja-sm" aria-hidden="true">' + esc(c.h) + "</span>" +
+          '<span class="en">' + esc(c.e) + "</span>" +
+          '<span class="es">' + esc(c.s) + "</span>" +
+          '<span class="hun-sm">' + esc(c.k) + "</span></span>" +
+      "</span></button>";
+  }).join("");
+
+  heroDeck.addEventListener("click", function (ev) {
+    var btn = ev.target.closest(".flip");
+    if (!btn) return;
+    btn.setAttribute("aria-pressed", btn.getAttribute("aria-pressed") === "true" ? "false" : "true");
+  });
+
+  /* ---------- phone preview language ---------- */
+  var pvCard = $("pvCard");
+  var phButtons = document.querySelectorAll("[data-ph-btn]");
+  var modes = document.querySelectorAll("#modes .mode");
+
+  function setPhoneLang(lang) {
+    pvCard.setAttribute("data-lang", lang);
+    Array.prototype.forEach.call(phButtons, function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-ph-btn") === lang));
+    });
+    Array.prototype.forEach.call(modes, function (m) {
+      m.setAttribute("data-on", String(m.getAttribute("data-mode") === lang));
+    });
+  }
+  Array.prototype.forEach.call(phButtons, function (b) {
+    b.addEventListener("click", function () { setPhoneLang(b.getAttribute("data-ph-btn")); });
+  });
+
+  /* ---------- guide (three languages) ---------- */
+  var GUIDE = {
+    ko: [
+      { h: "시작하기", l: [
+        "메인에서 언어(한국어 · English · Español)를 고르고 ‘들어가기’를 누릅니다.",
+        "시작 화면에서 ‘시작’을 누르면 천자문 카드가 시작됩니다."
+      ] },
+      { h: "카드 보기", l: [
+        "카드 가운데를 탭하면 뒤집힙니다. 앞면은 한자, 뒷면은 훈·음과 뜻입니다.",
+        "오른쪽으로 밀거나 카드 오른쪽 가장자리를 탭하면 다음 카드로 넘어갑니다.",
+        "왼쪽으로 밀거나 왼쪽 가장자리를 탭하면 이전 카드로 돌아갑니다.",
+        "마지막 카드 다음에는 처음 카드로 이어집니다."
+      ] },
+      { h: "카드 저장하기", l: [
+        "카드의 맨 위 가장자리를 탭하면 ‘저장’으로 옮겨지고 천자문 목록에서 빠집니다.",
+        "저장한 카드를 되돌리려면 ‘저장’ 목록에서 카드의 맨 아래 가장자리를 탭합니다."
+      ] },
+      { h: "버튼 안내", l: [
+        "시작: 저장하지 않은 천자문 카드를 처음부터 봅니다.",
+        "저장: 저장해 둔 카드만 모아서 봅니다.",
+        "초기화: 저장한 카드를 모두 천자문으로 되돌립니다.",
+        "처음: 카드 화면에서 시작 화면으로 돌아갑니다.",
+        "메인: 시작 화면에서 언어를 고르는 메인으로 돌아갑니다."
+      ] },
+      { h: "알아두기", l: [
+        "저장한 카드와 고른 언어는 기기에 남아서 다시 열어도 그대로입니다.",
+        "스페인어 뜻은 Español을 골랐을 때만 뒷면에 나옵니다.",
+        "인터넷 없이도 사용할 수 있습니다."
+      ] }
+    ],
+    en: [
+      { h: "Getting started", l: [
+        "Choose a language (한국어 · English · Español) on the main page and tap “Enter”.",
+        "Tap “Start” on the start page to begin the cards."
+      ] },
+      { h: "Viewing cards", l: [
+        "Tap the middle of the card to flip it. The front shows the character; the back shows its reading and meaning.",
+        "Swipe right, or tap the right edge, for the next card.",
+        "Swipe left, or tap the left edge, for the previous card.",
+        "After the last card, the deck loops back to the first."
+      ] },
+      { h: "Saving cards", l: [
+        "Tap the very top edge of a card to move it to Saved; it leaves the main deck.",
+        "To return a saved card, open “Saved” and tap the very bottom edge of the card."
+      ] },
+      { h: "Buttons", l: [
+        "Start: go through the cards that are not saved, from the beginning.",
+        "Saved: study only the cards you have saved.",
+        "Reset: return every saved card to the deck.",
+        "Home: from the cards, go back to the start page.",
+        "Main: from the start page, go back to the language page."
+      ] },
+      { h: "Good to know", l: [
+        "Saved cards and your language choice stay on this device.",
+        "Spanish meanings appear on the back only when Español is selected.",
+        "It works without an internet connection."
+      ] }
+    ],
+    es: [
+      { h: "Primeros pasos", l: [
+        "En el menú principal, elige un idioma (한국어 · English · Español) y toca «Entrar».",
+        "En la pantalla de inicio, toca «Empezar» para comenzar con las tarjetas."
+      ] },
+      { h: "Ver las tarjetas", l: [
+        "Toca el centro de la tarjeta para voltearla. El anverso muestra el carácter; el reverso, su lectura y su significado.",
+        "Desliza a la derecha, o toca el borde derecho, para ir a la siguiente tarjeta.",
+        "Desliza a la izquierda, o toca el borde izquierdo, para volver a la anterior.",
+        "Después de la última tarjeta, el mazo vuelve a la primera."
+      ] },
+      { h: "Guardar tarjetas", l: [
+        "Toca el borde superior de una tarjeta para pasarla a «Guardados»; sale del mazo principal.",
+        "Para devolver una tarjeta guardada, abre «Guardados» y toca el borde inferior de la tarjeta."
+      ] },
+      { h: "Botones", l: [
+        "Empezar: recorre desde el principio las tarjetas que no están guardadas.",
+        "Guardados: estudia solo las tarjetas que has guardado.",
+        "Restablecer: devuelve todas las tarjetas guardadas al mazo.",
+        "Inicio: desde las tarjetas, vuelve a la pantalla de inicio.",
+        "Menú: desde la pantalla de inicio, vuelve a la selección de idioma."
+      ] },
+      { h: "Conviene saber", l: [
+        "Las tarjetas guardadas y el idioma elegido se recuerdan en este dispositivo.",
+        "Los significados en español aparecen en el reverso solo cuando se elige Español.",
+        "Funciona sin conexión a internet."
+      ] }
+    ]
+  };
+
+  Object.keys(GUIDE).forEach(function (lang) {
+    var panel = $("panel-" + lang);
+    panel.innerHTML = GUIDE[lang].map(function (sec) {
+      return '<section class="g-card"><h3>' + esc(sec.h) + "</h3><ul>" +
+        sec.l.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") +
+        "</ul></section>";
+    }).join("");
+  });
+
+  var gTabs = document.querySelectorAll("[data-guide]");
+  function setGuide(lang) {
+    Array.prototype.forEach.call(gTabs, function (t) {
+      var on = t.getAttribute("data-guide") === lang;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+    });
+    ["ko", "en", "es"].forEach(function (l) {
+      $("panel-" + l).hidden = l !== lang;
+    });
+  }
+  Array.prototype.forEach.call(gTabs, function (t) {
+    t.addEventListener("click", function () { setGuide(t.getAttribute("data-guide")); });
+    t.addEventListener("keydown", function (ev) {
+      var order = ["ko", "en", "es"];
+      var i = order.indexOf(t.getAttribute("data-guide"));
+      if (ev.key === "ArrowRight" || ev.key === "ArrowLeft") {
+        ev.preventDefault();
+        var next = order[(i + (ev.key === "ArrowRight" ? 1 : order.length - 1)) % order.length];
+        setGuide(next);
+        document.querySelector('[data-guide="' + next + '"]').focus();
+      }
+    });
+  });
+
+  /* ---------- interactive deck ---------- */
+  var KEY_SAVED = "scj.saved.v1";
+  var saved = {};
+  try {
+    var raw = JSON.parse(localStorage.getItem(KEY_SAVED) || "[]");
+    if (Array.isArray(raw)) {
+      raw.forEach(function (i) {
+        if (typeof i === "number" && i >= 0 && i < CARDS.length) saved[i] = true;
+      });
+    }
+  } catch (e) { /* storage unavailable */ }
+
+  function persist() {
+    try { localStorage.setItem(KEY_SAVED, JSON.stringify(Object.keys(saved).map(Number))); return true; }
+    catch (e) { return false; }
+  }
+  function savedCount() { return Object.keys(saved).length; }
+
+  var DEMO = {
+    ko: {
+      main: "천자문", saved: "저장", reset: "초기화",
+      labelMain: "천자문", labelSaved: "저장",
+      counts: function (m, s) { return "천자문 " + fmt(m) + "장 · 저장 " + fmt(s) + "장"; },
+      toSaved: "저장으로 이동됨", toMain: "천자문으로 이동됨",
+      resetDone: function (n) { return "초기화됨 · 천자문 " + fmt(n) + "장"; },
+      allSaved: "천자문 카드를 모두 저장으로 옮겼어요", noSaved: "저장된 카드가 없어요",
+      zone: { top: "저장", bottom: "되돌리기", left: "이전", right: "다음", center: "뒤집기" },
+      topHint: "카드를 저장하려면 위 가장자리를 누르세요",
+      bottomHint: "저장한 카드를 되돌리려면 아래 가장자리를 누르세요",
+      prev: "이전 카드", next: "다음 카드",
+      card: "천자문 카드 한 장", noPersist: "이 기기에서는 저장이 유지되지 않아요"
+    },
+    en: {
+      main: "Deck", saved: "Saved", reset: "Reset",
+      labelMain: "Deck", labelSaved: "Saved",
+      counts: function (m, s) { return fmt(m) + " cards · " + fmt(s) + " saved"; },
+      toSaved: "Moved to Saved", toMain: "Back to the deck",
+      resetDone: function (n) { return "Reset · " + fmt(n) + " cards"; },
+      allSaved: "Every card is in Saved", noSaved: "No saved cards yet",
+      zone: { top: "Save", bottom: "Return", left: "Back", right: "Next", center: "Flip" },
+      topHint: "Tap the top edge to save this card",
+      bottomHint: "Open Saved and tap the bottom edge to return it",
+      prev: "Previous card", next: "Next card",
+      card: "A Thousand Character Classic card", noPersist: "Saving is not kept on this device"
+    },
+    es: {
+      main: "Mazo", saved: "Guardados", reset: "Restablecer",
+      labelMain: "Mazo", labelSaved: "Guardados",
+      counts: function (m, s) { return fmt(m) + " tarjetas · " + fmt(s) + " guardadas"; },
+      toSaved: "Movida a Guardados", toMain: "Devuelta al mazo",
+      resetDone: function (n) { return "Restablecido · " + fmt(n) + " tarjetas"; },
+      allSaved: "Todas las tarjetas están en Guardados", noSaved: "Aún no hay tarjetas guardadas",
+      zone: { top: "Guardar", bottom: "Devolver", left: "Anterior", right: "Siguiente", center: "Voltear" },
+      topHint: "Toca el borde superior para guardar esta tarjeta",
+      bottomHint: "Abre Guardados y toca el borde inferior para devolverla",
+      prev: "Tarjeta anterior", next: "Tarjeta siguiente",
+      card: "Una tarjeta del Clásico de los Mil Caracteres", noPersist: "El guardado no se conserva en este dispositivo"
+    }
+  };
+
+  var state = { lang: "ko", mode: "main", deck: [], pos: 0, flipped: false, busy: false };
+
+  var stage = $("stage");
+  var scene = $("scene");
+  var stageWrap = $("stageWrap");
+  var toastEl = $("toast");
+  var toastTimer = null;
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("on"); }, 1500);
+  }
+
+  function buildDeck() {
+    state.deck = [];
+    for (var i = 0; i < CARDS.length; i++) {
+      if (state.mode === "main" ? !saved[i] : !!saved[i]) state.deck.push(i);
+    }
+    state.pos = 0;
+  }
+
+  function applyDemoLang() {
+    var t = DEMO[state.lang];
+    $("modeMain").textContent = t.main;
+    $("modeSaved").textContent = t.saved;
+    $("resetBtn").textContent = t.reset;
+    $("zTopLabel").textContent = t.zone.top;
+    $("zBottomLabel").textContent = t.zone.bottom;
+    $("zLeftLabel").innerHTML = '<span aria-hidden="true">‹</span> ' + esc(t.zone.left);
+    $("zRightLabel").innerHTML = esc(t.zone.right) + ' <span aria-hidden="true">›</span>';
+    $("zTop").setAttribute("aria-label", t.zone.top);
+    $("zBottom").setAttribute("aria-label", t.zone.bottom);
+    $("zLeft").setAttribute("aria-label", t.prev);
+    $("zRight").setAttribute("aria-label", t.next);
+    $("zCenter").setAttribute("aria-label", t.zone.center);
+    $("prevBtn").setAttribute("aria-label", t.prev);
+    $("nextBtn").setAttribute("aria-label", t.next);
+    stage.setAttribute("aria-label", t.card);
+    stageWrap.setAttribute("data-lang", state.lang);
+  }
+
+  function renderCard() {
+    var t = DEMO[state.lang];
+    if (!state.deck.length) {
+      $("frontBig").textContent = "空";
+      $("frontTL").textContent = "";
+      $("frontBR").textContent = "";
+      $("frontIdx").textContent = "";
+      $("backIdx").textContent = "";
+      $("backHanja").textContent = "";
+      $("backHun").textContent = state.mode === "saved" ? t.noSaved : t.allSaved;
+      $("backEn").textContent = "";
+      $("backEs").textContent = "";
+      $("tryLabel").textContent = state.mode === "saved" ? t.labelSaved : t.labelMain;
+      $("tryBarFill").style.width = "0%";
+    } else {
+      var id = state.deck[state.pos];
+      var c = CARDS[id];
+      $("frontBig").textContent = c.h;
+      $("frontTL").textContent = c.h;
+      $("frontBR").textContent = c.h;
+      $("frontIdx").textContent = pad3(id + 1);
+      $("backIdx").textContent = pad3(id + 1);
+      $("backHanja").textContent = c.h;
+      $("backHun").textContent = c.k;
+      $("backEn").textContent = c.e;
+      $("backEs").textContent = c.s;
+      $("tryLabel").textContent = (state.mode === "saved" ? t.labelSaved : t.labelMain) + " · " + pad3(id + 1);
+      $("tryBarFill").style.width = ((state.pos + 1) / state.deck.length * 100).toFixed(1) + "%";
+    }
+    $("tryCount").textContent = t.counts(CARDS.length - savedCount(), savedCount());
+    $("prevBtn").disabled = state.deck.length < 2;
+    $("nextBtn").disabled = state.deck.length < 2;
+    stage.classList.remove("flipped");
+    state.flipped = false;
+    $("zCenter").setAttribute("aria-pressed", "false");
+  }
+
+  function setStatus(msg, warn) {
+    $("tryStatus").textContent = msg || "";
+    $("tryStatus").classList.toggle("warn", !!warn);
+  }
+
+  function go(delta) {
+    if (state.busy || state.deck.length < 2) return;
+    state.busy = true;
+    var cls = delta > 0 ? "slide-out-r" : "slide-out-l";
+    stage.classList.remove("slide-out-r", "slide-out-l", "enter-r", "enter-l");
+    void stage.offsetWidth;
+    stage.classList.add(cls);
+    setTimeout(function () {
+      state.pos = (state.pos + delta + state.deck.length) % state.deck.length;
+      renderCard();
+      stage.classList.remove(cls);
+      stage.classList.add(delta > 0 ? "enter-l" : "enter-r");
+      setTimeout(function () {
+        stage.classList.remove("enter-l", "enter-r");
+        state.busy = false;
+      }, 340);
+    }, 340);
+  }
+
+  function flip() {
+    if (state.busy) return;
+    state.flipped = !state.flipped;
+    stage.classList.toggle("flipped", state.flipped);
+    $("zCenter").setAttribute("aria-pressed", String(state.flipped));
+  }
+
+  function moveCard() {
+    var t = DEMO[state.lang];
+    if (!state.deck.length) {
+      setStatus(state.mode === "saved" ? t.noSaved : t.allSaved, true);
+      return;
+    }
+    var idx = state.deck[state.pos];
+    var toSaved = state.mode === "main";
+    if (toSaved) saved[idx] = true; else delete saved[idx];
+    var ok = persist();
+    state.deck.splice(state.pos, 1);
+    if (!ok) { showToast(t.noPersist); }
+    else { showToast(toSaved ? t.toSaved : t.toMain); }
+    setStatus("");
+    if (!state.deck.length) {
+      renderCard();
+      $("tryStatus").textContent = toSaved ? t.allSaved : t.noSaved;
+      $("tryStatus").classList.add("warn");
+      return;
+    }
+    if (state.pos >= state.deck.length) state.pos = 0;
+    renderCard();
+  }
+
+  function setMode(mode) {
+    state.mode = mode;
+    $("modeMain").setAttribute("aria-pressed", String(mode === "main"));
+    $("modeSaved").setAttribute("aria-pressed", String(mode === "saved"));
+    buildDeck();
+    renderCard();
+    var t = DEMO[state.lang];
+    setStatus(!state.deck.length ? (mode === "saved" ? t.noSaved : t.allSaved) : "", !state.deck.length);
+  }
+
+  function tapTop() {
+    if (state.mode === "main") moveCard();
+    else showToast(DEMO[state.lang].bottomHint);
+  }
+  function tapBottom() {
+    if (state.mode === "saved") moveCard();
+    else showToast(DEMO[state.lang].topHint);
+  }
+
+  /* taps on the card edges */
+  $("zTop").addEventListener("click", tapTop);
+  $("zBottom").addEventListener("click", tapBottom);
+  $("zLeft").addEventListener("click", function () { go(-1); });
+  $("zRight").addEventListener("click", function () { go(1); });
+  $("zCenter").addEventListener("click", flip);
+  $("prevBtn").addEventListener("click", function () { go(-1); });
+  $("nextBtn").addEventListener("click", function () { go(1); });
+  $("modeMain").addEventListener("click", function () { setMode("main"); });
+  $("modeSaved").addEventListener("click", function () { setMode("saved"); });
+  $("resetBtn").addEventListener("click", function () {
+    var t = DEMO[state.lang];
+    saved = {};
+    var ok = persist();
+    state.mode = "main";
+    $("modeMain").setAttribute("aria-pressed", "true");
+    $("modeSaved").setAttribute("aria-pressed", "false");
+    buildDeck();
+    renderCard();
+    setStatus("");
+    showToast(ok ? t.resetDone(CARDS.length) : t.noPersist);
+  });
+
+  /* swipe + keyboard */
+  var downX = null, downY = null, downId = null, moved = false;
+  stage.addEventListener("pointerdown", function (ev) {
+    downX = ev.clientX; downY = ev.clientY; downId = ev.pointerId; moved = false;
+  });
+  stage.addEventListener("pointermove", function (ev) {
+    if (downX === null || ev.pointerId !== downId) return;
+    if (Math.abs(ev.clientX - downX) > 12) moved = true;
+  });
+  stage.addEventListener("pointerup", function (ev) {
+    if (downX === null || ev.pointerId !== downId) return;
+    var dx = ev.clientX - downX, dy = ev.clientY - downY;
+    downX = downY = downId = null;
+    if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+      ev.preventDefault();
+      go(dx < 0 ? 1 : -1);
+    }
+  });
+  stage.addEventListener("pointercancel", function () { downX = downY = downId = null; });
+  stage.addEventListener("click", function (ev) {
+    if (moved) { ev.preventDefault(); ev.stopPropagation(); moved = false; }
+  }, true);
+  stage.addEventListener("keydown", function (ev) {
+    if (ev.key === "ArrowLeft") { ev.preventDefault(); go(-1); return; }
+    if (ev.key === "ArrowRight") { ev.preventDefault(); go(1); return; }
+    if (ev.target !== stage) return;
+    if (ev.key === " " || ev.key === "Enter") { ev.preventDefault(); flip(); }
+  });
+
+  /* demo language */
+  var tryButtons = document.querySelectorAll("[data-try-btn]");
+  function setTryLang(lang) {
+    state.lang = lang;
+    Array.prototype.forEach.call(tryButtons, function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-try-btn") === lang));
+    });
+    try {
+      localStorage.setItem("scj.lang.v1", lang);
+    } catch (e) { /* ignore */ }
+    var wasFlipped = state.flipped;
+    applyDemoLang();
+    renderCard();
+    if (wasFlipped) {
+      state.flipped = true;
+      stage.classList.add("flipped");
+      $("zCenter").setAttribute("aria-pressed", "true");
+    }
+    setStatus("");
+  }
+  Array.prototype.forEach.call(tryButtons, function (b) {
+    b.addEventListener("click", function () { setTryLang(b.getAttribute("data-try-btn")); });
+  });
+
+  try {
+    var savedLang = localStorage.getItem("scj.lang.v1");
+    if (savedLang === "ko" || savedLang === "en" || savedLang === "es") state.lang = savedLang;
+  } catch (e) { /* ignore */ }
+
+  /* ---------- nav theme + active link ---------- */
+  var nav = $("nav");
+  var themeSections = Array.prototype.slice.call(document.querySelectorAll("[data-theme]"));
+  var navLinks = document.querySelectorAll("[data-nav]");
+  var sectionIds =["overview","languages","features","try","guide","release"];
+  var sectionEls = sectionIds.map(function (id) { return $(id); });
+  var ticking = false;
+
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function () {
+      ticking = false;
+      var probe = nav.offsetHeight / 2;
+      var dark = false;
+      themeSections.forEach(function (s) {
+        var r = s.getBoundingClientRect();
+        if (r.top <= probe && r.bottom > probe) dark = s.getAttribute("data-theme") === "dark";
+      });
+      nav.classList.toggle("on-dark", dark);
+
+      var current = "overview";
+      sectionEls.forEach(function (s) {
+        if (!s) return;
+        if (s.getBoundingClientRect().top <= window.innerHeight * 0.4) current = s.id;
+      });
+      Array.prototype.forEach.call(navLinks, function (a) {
+        a.setAttribute("aria-current", String(a.getAttribute("data-nav") === current));
+      });
+    });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+
+  /* ---------- reveal + one-time edge hints ---------- */
+  var revealEls = document.querySelectorAll("[data-reveal]");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+    Array.prototype.forEach.call(revealEls, function (el) { io.observe(el); });
+
+  } else {
+    Array.prototype.forEach.call(revealEls, function (el) { el.classList.add("in"); });
+  }
+
+  /* ---------- init ---------- */
+  applyDemoLang();
+  buildDeck();
+  renderCard();
+  setStatus("");
+  onScroll();
+})();
+</script>
+</body>
+</html>
