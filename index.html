@@ -271,19 +271,6 @@
     background: rgba(255, 255, 255, .04);
   }
   .btn-ghost:hover { background: rgba(255, 255, 255, .1); }
-  .btn-install {
-    display: none;
-    gap: 7px;
-    padding: 10px 20px 10px 16px;
-    color: #f5f5f7;
-    border: 1px solid rgba(255, 255, 255, .32);
-    background: rgba(255, 255, 255, .06);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-  }
-  .btn-install.is-shown { display: inline-flex; }
-  .btn-install:hover { background: rgba(255, 255, 255, .13); }
-  .btn-install svg { width: 15px; height: 15px; flex: 0 0 auto; }
 
   /* hero deck */
   .deck {
@@ -1692,10 +1679,6 @@
       <div class="hero-cta">
         <a class="btn btn-primary" href="#try">카드 체험하기</a>
         <a class="btn btn-link" href="#guide">사용설명서 <span aria-hidden="true">›</span></a>
-        <button class="btn btn-install" id="installBtn" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-          홈 화면에 설치
-        </button>
       </div>
       <div class="deck" id="heroDeck" aria-label="天 地 玄 黃 카드 네 장"></div>
       <p class="deck-hint">카드를 눌러 뒤집어 보세요</p>
@@ -2501,32 +2484,6 @@
 
   } else {
     Array.prototype.forEach.call(revealEls, function (el) { el.classList.add("in"); });
-  }
-
-  /* ---------- PWA install prompt (Android Chrome) ---------- */
-  var installBtn = $("installBtn");
-  var deferredInstall = null;
-  window.addEventListener("beforeinstallprompt", function (ev) {
-    ev.preventDefault();
-    deferredInstall = ev;
-    if (installBtn) installBtn.classList.add("is-shown");
-  });
-  window.addEventListener("appinstalled", function () {
-    deferredInstall = null;
-    if (installBtn) installBtn.classList.remove("is-shown");
-  });
-  if (installBtn) {
-    installBtn.addEventListener("click", function () {
-      if (!deferredInstall) return;
-      var promptEvent = deferredInstall;
-      deferredInstall = null;
-      promptEvent.prompt();
-      if (promptEvent.userChoice) {
-        promptEvent.userChoice.then(function () {
-          installBtn.classList.remove("is-shown");
-        });
-      }
-    });
   }
 
   /* ---------- init ---------- */
